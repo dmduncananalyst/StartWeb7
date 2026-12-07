@@ -106,7 +106,7 @@ The three October 14 BlogPosting objects omit author while most others use a Sta
 
 ## Local identity, trust and off-page evidence
 
-Every source page uses the same tel destination, **+18189340444**. Contact/Organization details consistently identify StartWeb7 and desirae@startweb7.com; contact copy names a Los Angeles base and nationwide service. The six city pages contain different local-market descriptions, municipal sources and appointment language, rather than merely swapping city names in identical body text. These descriptions do not establish an actual storefront in every city. Real location eligibility, hours, public address policy, service areas, business-name consistency and appointment claims must be compared with owner records and GBP. No Google Maps review count, local rank or profile verification status was assumed. Existing testimonials were not independently authenticated.
+Every source page uses the same tel destination, **+17473811883**. Contact/Organization details consistently identify StartWeb7 and desirae@startweb7.com; contact copy names a Los Angeles base and nationwide service. The six city pages contain different local-market descriptions, municipal sources and appointment language, rather than merely swapping city names in identical body text. These descriptions do not establish an actual storefront in every city. Real location eligibility, hours, public address policy, service areas, business-name consistency and appointment claims must be compared with owner records and GBP. No Google Maps review count, local rank or profile verification status was assumed. Existing testimonials were not independently authenticated.
 
 Backlinks cannot be inferred from source links. There is **no verified referring-domain count, backlink count, authority score, competitor ranking or broken incoming-link total** in this audit. Reliable exports and logs are required. Actual client/portfolio evidence may support legitimate case studies or industry mentions after approval and permission; bulk paid/spam links and fabricated endorsements are not recommended. The 13 removed historical slugs should be checked against real incoming-link/traffic evidence before deciding whether any redirect is useful.
 
@@ -620,7 +620,7 @@ Each item below has the same ID and status in the Priority Fix List. `confirmed`
 
 **Affected:** https://startweb7.com/contact.html; https://startweb7.com/nationwide.html; https://startweb7.com/burbank.html; https://startweb7.com/calabasas.html; https://startweb7.com/glendale.html; https://startweb7.com/los-angeles.html; https://startweb7.com/santa-clarita.html; https://startweb7.com/simi-valley.html
 
-**Evidence:** The published contact phone is consistently +18189340444 across all 116 source pages. Contact describes a Los Angeles base; the six city pages describe service markets and meetings by appointment. Organization/Service schema does not invent six street-address branches. No authenticated GBP record was inspected.
+**Evidence:** The published contact phone is consistently +17473811883 across all 116 source pages. Contact describes a Los Angeles base; the six city pages describe service markets and meetings by appointment. Organization/Service schema does not invent six street-address branches. No authenticated GBP record was inspected.
 
 **Estimated impact:** Keep local identity accurate and avoid misrepresenting service-area coverage.
 

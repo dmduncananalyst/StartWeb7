@@ -993,7 +993,7 @@
       deliveryStatus.textContent='Thank you for reaching out! We’ll get back to you shortly.';
     }).catch(function(error){
       console.error('StartWeb7 form submission failed:',error);
-      deliveryStatus.textContent='Your answers could not be sent. Please try again, or call (818) 934-0444.';
+      deliveryStatus.textContent='Your answers could not be sent. Please try again, or call 747-381-1883.';
       var retry=document.createElement('button');retry.type='button';retry.textContent='Try again';
       retry.addEventListener('click',sendRequest);choices.appendChild(retry);
     }).finally(function(){requestInFlight=false;scrollChat();});

@@ -133,7 +133,7 @@ if (!$chat) { throw 'Static home chat not found' }
 $contact = [IO.File]::ReadAllText((Join-Path $root 'contact.html'))
 if (!$contact.Contains('id="homeContactChat"')) {
  $contact = [regex]::Replace($contact, '(<script\b[^>]*src="universal-nav-fix\.js[^>]*>)', [Text.RegularExpressions.MatchEvaluator]{param($m) $chat + $m.Value})
- $contact = $contact.Replace('</body>', '<noscript><p style="padding:24px;text-align:center">Call <a href="tel:+18189340444">(818) 934-0444</a> or <a href="mailto:desirae@startweb7.com">email StartWeb7</a> to send your inquiry.</p></noscript><script src="startweb7-contact-chat-v2.js?v=' + $version + '"></script></body>')
+ $contact = $contact.Replace('</body>', '<noscript><p style="padding:24px;text-align:center">Call <a href="tel:+17473811883">747-381-1883</a> or <a href="mailto:desirae@startweb7.com">email StartWeb7</a> to send your inquiry.</p></noscript><script src="startweb7-contact-chat-v2.js?v=' + $version + '"></script></body>')
  Save 'contact.html' $contact
 }
 # Invalidate sitemap dates only for pages changed by this audit.
