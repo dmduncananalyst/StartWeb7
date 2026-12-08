@@ -1,0 +1,45 @@
+[
+    {
+        "slug":  "website-design",
+        "title":  "Website Design",
+        "icon":  "websites.webp",
+        "description":  "Explore practical ways to improve your website, from design and usability to selecting the right features and protecting the workflows customers rely on."
+    },
+    {
+        "slug":  "search-engine-optimization",
+        "title": "SEO",
+        "metadataTitle": "Search Engine Optimization",
+        "icon":  "seo.webp",
+        "description":  "Learn how to improve organic visibility, diagnose search performance changes, and judge SEO services by the outcomes that matter to your business."
+    },
+    {
+        "slug":  "ai-search-and-aeo",
+        "title":  "AI Search \u0026 AEO",
+        "icon":  "ai-search.webp",
+        "description":  "Explore how AI search and answer engines find, interpret, and recommend businesses, with practical ways to make your services easier to understand and discover."
+    },
+    {
+        "slug":  "digital-marketing",
+        "title":  "Digital Marketing",
+        "icon":  "digital-marketing.webp",
+        "description":  "Compare digital marketing channels, advertising, and content strategies, and learn how to invest your marketing budget based on the customers you want to reach."
+    },
+    {
+        "slug":  "lead-generation",
+        "title":  "Lead Generation",
+        "icon":  "blog-lead-generation.webp",
+        "description":  "Find practical ways to attract qualified inquiries, measure which channels bring customers, and build a lead generation process that fits your business."
+    },
+    {
+        "slug":  "google-business-profile",
+        "title":  "Google Business Profile",
+        "icon":  "blog-google-business-profile.webp",
+        "description":  "Get practical guidance on managing your Google Business Profile, fixing listing information, building review trust, and helping customers find your business."
+    },
+    {
+        "slug":  "business-ownership",
+        "title":  "Business Ownership",
+        "icon":  "blog-business-ownership.webp",
+        "description":  "Explore business ownership decisions, including whether to start alone or with a partner, how to share responsibilities, and what to consider before opening."
+    }
+]

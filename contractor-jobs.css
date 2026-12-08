@@ -1,0 +1,113 @@
+html[data-contractor-jobs] .contractor-banner-label { margin: 0 0 8px; align-self: center; text-align: center; font-weight: 700; }
+html[data-contractor-jobs] :is(.contractor-openings,.contractor-detail) {
+  box-sizing: border-box;
+  font: 400 16px/1.6 Arial, Helvetica, sans-serif;
+  color: #101f30;
+  padding: 32px 0;
+  margin: 0 auto;
+  width: min(calc(100% - 40px), 46rem);
+}
+html[data-contractor-jobs] .contractor-openings { width: min(calc(100% - 40px), 64rem); text-align: center; }
+html[data-contractor-jobs] :is(.contractor-openings,.contractor-detail) strong { font-weight: 700; }
+html[data-contractor-jobs] .contractor-openings h2 { margin: 0 0 12px; font: 700 clamp(28px,4vw,48px)/1.2 Arial,sans-serif; }
+.contractor-openings > p { margin: 0 auto; max-width: 42rem; font-size: clamp(17px,1.7vw,21px); }
+.contractor-role-list { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: clamp(14px,2.5vw,30px); max-width: 50rem; margin: 30px auto 0; }
+.contractor-role, .contractor-application {
+  padding: clamp(20px,4vw,36px);
+  border: 1px solid #d0dfea;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 8px 26px rgba(16,31,48,.06);
+}
+.contractor-role h3 { margin: 0 0 9px; font: 700 18px/1.3 Arial,sans-serif; }
+.contractor-role { display: flex; flex-direction: column; align-items: center; text-align: center; font: 400 16px/1.5 Arial,sans-serif; }
+.contractor-role p { margin: 0 0 7px; }
+.contractor-role .contractor-button { margin-top: auto; }
+.contractor-role p:last-of-type { margin-bottom: 16px; }
+.contractor-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 9px 20px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: #006fe5;
+  color: white;
+  text-decoration: none;
+  font: 700 15px/1.25 Arial,sans-serif;
+  cursor: pointer;
+}
+.contractor-button:hover { background: #005ab8; }
+.contractor-button:focus-visible { outline: 2px solid #005ab8; outline-offset: 3px; }
+.contractor-button:disabled { opacity: .65; cursor: wait; }
+html[data-contractor-jobs] .contractor-detail h1 { margin: 20px 0 12px; font: 700 clamp(23px,3vw,30px)/1.2 Arial,sans-serif; text-align: center; }
+html[data-contractor-jobs] .contractor-detail h2 { margin: 0 0 12px; font: 700 clamp(18px,2vw,20px)/1.3 Arial,sans-serif; text-align: center; }
+.contractor-back { display: block; width: fit-content; margin: 0 auto; color: #005ab8; }
+.contractor-facts { text-align: center; }
+.contractor-facts p { margin: 3px 0; }
+.contractor-description-section { margin-top: 30px; text-align: left; }
+.contractor-description-section p { margin: 0 0 12px; font-weight: 400; }
+.contractor-description-section ul { padding-inline-start: 24px; margin: 0 0 14px; }
+.contractor-description-section li + li { margin-top: 7px; }
+.contractor-application { margin: 30px auto 0; max-width: 42rem; text-align: center; }
+.contractor-fields { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px 18px; text-align: left; }
+.contractor-field-wide { grid-column: 1 / -1; }
+html[data-contractor-jobs] .contractor-field label { display: block; margin: 0 0 5px; color: #101f30; font: 400 15px/1.35 Arial,sans-serif; }
+html[data-contractor-jobs] .contractor-field :is(input,textarea) {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 44px;
+  padding: 9px 11px;
+  border: 1px solid #9db1c7;
+  border-radius: 6px;
+  color: #101f30;
+  background: #fff;
+  font: 400 15px/1.4 Arial,sans-serif;
+}
+.contractor-field textarea { display: block; resize: none; overflow: hidden; min-height: calc(8.4em + 20px); }
+.contractor-consent { margin: 20px auto 16px; display: flex; gap: 8px; align-items: start; justify-content: center; font: 400 15px/1.4 Arial,sans-serif; }
+.contractor-consent input { margin-top: 4px; flex: none; }
+.contractor-challenge:not(:empty) { margin: 0 auto 14px; width: fit-content; max-width: 100%; }
+.contractor-error { margin: 0 0 12px; color: #a11922; }
+html[data-contractor-jobs] .contractor-confirmation {
+  position: fixed;
+  inset: 0;
+  box-sizing: border-box;
+  margin: auto;
+  width: min(calc(100% - 32px), 40rem);
+  max-height: calc(100dvh - 32px);
+  overflow: auto;
+  padding: clamp(24px,4vw,38px);
+  border: 0;
+  border-radius: 16px;
+  background: #fff;
+  color: #171717;
+  text-align: center;
+}
+.contractor-confirmation::backdrop { background: rgba(12,25,40,.28); }
+.contractor-confirmation form { margin: 0; }
+.contractor-dialog-x { position: absolute; inset: 7px 7px auto auto; width: 44px; height: 44px; border: 0; background: transparent; color: #444; font-size: 21px; cursor: pointer; }
+.contractor-check { display: grid; place-items: center; margin: 8px auto 16px; width: 56px; height: 56px; border: 2px solid #0769cc; border-radius: 50%; color: #0769cc; font-size: 28px; }
+html[data-contractor-jobs] .contractor-confirmation h2 { margin: 0 0 12px; font: 700 20px/1.3 Arial,sans-serif; }
+.contractor-confirmation p { margin: 0 0 18px; font: 400 15px/1.6 Arial,sans-serif; }
+html[data-contractor-jobs] .contractor-confirmation .contractor-button { min-width: 124px; background: #111; }
+.contractor-field { display: flex; flex-direction: column; min-width: 0; justify-content: flex-end; }
+.contractor-field-years { grid-column: 1 / -1; width: calc((100% - 18px) / 2); justify-self: center; }
+#contractor-jobs { scroll-margin-top: 150px; }
+html body #contractor-jobs.detail-section { padding-block: 30px !important; min-height: 0 !important; align-items: start !important; }
+#contractor-jobs .contractor-contact-roles { min-width: 0; }
+#contractor-jobs .open-roles-label { text-align: center !important; margin: 0 !important; }
+#contractor-jobs .contractor-role-list { margin-top: 16px; }
+#contractor-jobs .contractor-role { padding: clamp(12px,1.6vw,24px); }
+#contractor-jobs .contractor-button { max-width: 100%; padding-inline: 10px; }
+@media (width >= 600px) {
+  html body #contractor-jobs.detail-section { display: grid !important; grid-template-columns: minmax(0,.85fr) minmax(0,1.15fr) !important; gap: clamp(18px,3vw,48px) !important; }
+  html body #contractor-jobs.detail-section > h2 { text-align: left !important; }
+}
+@media (width < 600px) {
+  .contractor-role-list { grid-template-columns: minmax(0,1fr); max-width: 29rem; gap: 22px; }
+  html body #contractor-jobs.detail-section { gap: 24px !important; }
+  .contractor-fields { gap: 14px 12px; }
+  .contractor-field-years { width: min(100%, 180px); }
+}

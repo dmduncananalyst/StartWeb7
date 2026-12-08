@@ -1,0 +1,120 @@
+.sw7-category-index, .sw7-category-back, .sw7-category-pagination { box-sizing: border-box; }
+.sw7-category-index {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+  gap: clamp(14px, 2vw, 30px);
+  width: min(calc(100% - 40px), 76rem);
+  margin: 0 auto;
+  padding: 30px 0 0;
+}
+.sw7-category-card {
+  grid-column: span 4;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  justify-items: center;
+  align-items: center;
+  min-width: 0;
+  min-height: 255px;
+  gap: 14px;
+  padding: clamp(16px, 2.6vw, 34px);
+  border: 1px solid #d6e3f0;
+  border-radius: 16px;
+  background: #fff;
+  color: #07101c;
+  text-align: center;
+  text-decoration: none;
+}
+.sw7-category-card img { width: clamp(94px, 11vw, 144px) !important; height: clamp(94px, 11vw, 144px) !important; object-fit: contain; }
+.sw7-category-card h2 { margin: 0; font: 700 clamp(18px, 2vw, 27px)/1.2 Arial, sans-serif; text-wrap: balance; }
+.sw7-category-button {
+  display: inline-grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: 118px;
+  max-width: 100%;
+  height: 40px;
+  /* Keep the same 19.5px grid contribution as the approved text row. */
+  margin-block: -10.25px;
+  border: 1px solid #0072e6;
+  border-radius: 6px;
+  background: #0072e6;
+  color: white;
+  font: 700 15px/1.15 Arial, sans-serif;
+  text-decoration: none;
+}
+.sw7-category-button:is(:hover,:focus-visible) { background: #005bbb; border-color: #005bbb; }
+.sw7-category-card:last-child:nth-child(3n + 1) { grid-column: 5 / span 4; }
+.sw7-category-back {
+  display: grid;
+  justify-items: center;
+  gap: 20px;
+  margin: 0 auto;
+  padding: 30px 20px;
+  text-align: center;
+}
+.sw7-category-back img {
+  width: clamp(96px, 10vw, 144px) !important;
+  height: clamp(96px, 10vw, 144px) !important;
+  object-fit: contain;
+}
+.sw7-category-back h2 {
+  margin: 0;
+  font: 700 clamp(28px, 4vw, 48px)/1.13 Arial, sans-serif;
+  text-wrap: balance;
+}
+.sw7-category-back a { color: #005cbc; font-weight: 700; }
+.sw7-category-pagination:not([hidden]) { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin: 30px 16px 0; }
+.sw7-category-pagination a, .sw7-category-pagination span {
+  display: inline-grid;
+  place-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid #aac5df;
+  border-radius: 6px;
+  color: #075491;
+  background: white;
+  text-decoration: none;
+  font-weight: 700;
+}
+.sw7-category-pagination [aria-current="page"], .sw7-category-pagination a:hover, .sw7-category-pagination a:focus-visible {
+  color: white;
+  background: #075491;
+}
+[data-sw7-blog-categories] .blog-posts,
+[data-sw7-blog-categories] .page,
+[data-sw7-blog-categories] .page main { padding-bottom: 0 !important; margin-bottom: 0 !important; }
+[data-sw7-blog-categories] .blog-posts [hidden],
+[data-sw7-blog-categories] .sw7-category-pagination[hidden] { display: none !important; }
+html[data-sw7-blog-categories] body#sw7-readable-layout .sw7-bottom-cta-pair.sw7-bottom-cta-pair {
+  margin-block: 30px 0 !important;
+  padding-block: 30px !important;
+}
+@media (min-width: 881px) {
+  .sw7-category-card h2 { display: grid; align-items: center; min-block-size: 2.4em; }
+}
+@media (max-width: 880px) {
+  .sw7-category-card { grid-column: span 6; }
+  .sw7-category-card:last-child:nth-child(odd) { grid-column: 4 / span 6; }
+}
+@media (max-width: 480px) {
+  .sw7-category-index { width: calc(100% - 28px); gap: 12px; }
+  .sw7-category-card { padding-inline: 10px; min-height: 218px; }
+  .sw7-category-card h2 { font-size: clamp(16px, 4.2vw, 20px); }
+}
+
+html[data-sw7-blog-categories] body#sw7-readable-layout .blog-posts { padding-top: 0 !important; margin-top: 0 !important; }
+
+@media (width > 800px) {
+  /* Two half-width cards on four tracks let an odd last card straddle the center. */
+  html[data-sw7-blog-categories] body .blog-posts {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  html[data-sw7-blog-categories] body .blog-posts > .blog-card {
+    grid-column: span 2;
+  }
+  html[data-sw7-blog-categories] body .blog-posts > .blog-card:last-child:nth-child(odd) {
+    grid-column: 2 / span 2;
+  }
+}
