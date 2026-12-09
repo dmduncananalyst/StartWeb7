@@ -1445,6 +1445,17 @@ document.documentElement.classList.remove('sw7-nav-pending');
     label.outerHTML = svg(illustrations[name], 'sw7-contact-icon');
   }
   const social = footer.querySelector('.social-option');
+  const linkedIn = document.createElement('a');
+  linkedIn.href = 'https://www.linkedin.com/company/startweb7/';
+  linkedIn.target = '_blank';
+  linkedIn.rel = 'noopener noreferrer';
+  linkedIn.setAttribute('aria-label', 'LinkedIn');
+  const linkedInIcon = document.createElement('img');
+  linkedInIcon.src = new URL('assets/linkedin-in.png', document.currentScript.src).href;
+  linkedInIcon.alt = '';
+  linkedInIcon.className = 'sw7-social-icon';
+  linkedIn.append(linkedInIcon);
+  social?.querySelector('.social-links, .sw7-global-social-links')?.append(linkedIn);
   social?.querySelector('.contact-label')?.remove();
   social?.querySelectorAll('a').forEach(link => {
     const name = link.textContent.trim().toLowerCase();
