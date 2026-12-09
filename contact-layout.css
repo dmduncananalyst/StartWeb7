@@ -172,8 +172,13 @@ html body#sw7-readable-layout .global-contact-block .sw7-contact-layout .hours-o
   }
 }
 @media (max-width: 1024px) {
+  .sw7-contact-layout .sw7-contact-group {
+    width: fit-content;
+    max-width: 100%;
+    justify-self: center;
+  }
   html body#sw7-readable-layout .global-contact-block .sw7-contact-layout .sw7-contact-group > .contact-option {
-    justify-content: center !important;
+    justify-content: flex-start !important;
   }
   html body#sw7-readable-layout .global-contact-block .sw7-contact-layout .sw7-contact-group :is(.contact-option strong,.email-address-btn) {
     width: auto !important;
