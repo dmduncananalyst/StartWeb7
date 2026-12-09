@@ -1451,7 +1451,7 @@ document.documentElement.classList.remove('sw7-nav-pending');
   linkedIn.rel = 'noopener noreferrer';
   linkedIn.setAttribute('aria-label', 'LinkedIn');
   const linkedInIcon = document.createElement('img');
-  linkedInIcon.src = new URL('assets/linkedin-in.png', document.currentScript.src).href;
+  linkedInIcon.src = new URL('assets/linkedin-in-blue.png', document.currentScript.src).href;
   linkedInIcon.alt = '';
   linkedInIcon.className = 'sw7-social-icon';
   linkedIn.append(linkedInIcon);
