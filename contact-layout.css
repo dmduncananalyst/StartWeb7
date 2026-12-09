@@ -171,3 +171,11 @@ html body#sw7-readable-layout .global-contact-block .sw7-contact-layout .hours-o
     text-align: center !important;
   }
 }
+@media (max-width: 1024px) {
+  html body#sw7-readable-layout .global-contact-block .sw7-contact-layout .sw7-contact-group > .contact-option {
+    justify-content: center !important;
+  }
+  html body#sw7-readable-layout .global-contact-block .sw7-contact-layout .sw7-contact-group :is(.contact-option strong,.email-address-btn) {
+    width: auto !important;
+  }
+}

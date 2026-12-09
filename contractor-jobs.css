@@ -111,3 +111,12 @@ html body #contractor-jobs.detail-section { padding-block: 30px !important; min-
   .contractor-fields { gap: 14px 12px; }
   .contractor-field-years { width: min(100%, 180px); }
 }
+
+@media (max-width: 1024px) {
+  html[data-contractor-jobs] body .contractor-detail > .contractor-description-section {
+    padding-block: 0 !important;
+  }
+  .contractor-detail > .contractor-description-section > :last-child {
+    margin-block-end: 0;
+  }
+}
