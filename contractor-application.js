@@ -19,11 +19,14 @@
     if (!body || typeof body !== 'object' || Array.isArray(body) || body.website !== '' || body.consent !== 'on') return null;
     const role = roles.get(body.position);
     if (!role) return null;
-    const entries = fields.map(([key,label,limit]) => {
+    const applicationFields = body.position === 'marketing'
+      ? [...fields, ['socialAccounts','Social Media Accounts You Have Managed',2500]]
+      : fields;
+    const entries = applicationFields.map(([key,label,limit]) => {
       if (typeof body[key] !== 'string') return null;
       const value = body[key].trim().normalize('NFC').replace(/\r\n?/g, '\n');
       if (!value || value.length > limit || /[<>\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/.test(value)) return null;
-      if (!['experience','availability'].includes(key) && /[\n\t]/.test(value)) return null;
+      if (!['experience','availability','socialAccounts'].includes(key) && /[\n\t]/.test(value)) return null;
       return [key,label,value];
     });
     if (entries.some(entry => entry === null)) return null;

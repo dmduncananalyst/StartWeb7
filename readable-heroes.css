@@ -56,3 +56,125 @@ html body#sw7-readable-layout [data-sw7-screen-hero] :is(p,.hero-copy,.resource-
  html body#sw7-readable-layout #sw7-home-fit .journey-node b{font-size:14px!important}
  html body#sw7-readable-layout #sw7-home-fit .journey-node.final{width:38px!important;height:38px!important}
 }
+
+/* Keep stacked hero media in proportion to the available browser height. */
+@media (701px <= width <= 1050px) {
+  html body#sw7-readable-layout #sw7-industry-hero > .sw7-unified-visual > :is(img, video),
+  html body#sw7-readable-layout #sw7-industry-hero > #sw7-industries-visual > #sw7-industries-photo,
+  html body#sw7-readable-layout#sw7-readable-layout :is(.careers-hero, .sw7-nationwide-hero) > video {
+    width: auto !important;
+    height: auto !important;
+    max-width: 100% !important;
+    max-height: min(54svh, 420px) !important;
+    object-fit: contain !important;
+    margin-inline: auto !important;
+  }
+}
+
+@media (1050px < width <= 1400px) and (height <= 680px) {
+  html body#sw7-readable-layout #sw7-industry-hero > .sw7-unified-visual > :is(img, video) {
+    max-height: 58svh !important;
+    object-fit: contain !important;
+  }
+}
+
+/* Apply the same height limit to standalone full-frame media on compact screens. */
+@media (701px <= width <= 1050px), (1050px < width <= 1400px) and (height <= 680px) {
+  html body#sw7-readable-layout#sw7-readable-layout :is(.blog-article-cover > img, .city-coding-photo, .city-hero-photo, .sw7-nationwide-hero > video, #sw7RealWebsiteRecording) {
+    width: auto !important;
+    height: auto !important;
+    max-width: 100% !important;
+    max-height: min(58svh, 430px) !important;
+    object-fit: contain !important;
+    margin-inline: auto !important;
+  }
+}
+
+/* Use the measured space below the header only when the original hero overflows. */
+@media (min-width: 701px) {
+  html body#sw7-readable-layout#sw7-readable-layout #sw7-industry-hero[data-sw7-fit-viewport] {
+    --sw7-fit-pad: clamp(12px, calc(var(--sw7-hero-room) * .035), 24px);
+    --sw7-fit-gap: clamp(8px, calc(var(--sw7-hero-room) * .027), 18px);
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr) !important;
+    grid-template-rows: minmax(0, 1fr) !important;
+    height: var(--sw7-hero-room) !important;
+    min-height: 0 !important;
+    padding: var(--sw7-fit-pad) 4vw !important;
+    gap: clamp(16px, 3vw, 48px) !important;
+    align-items: center !important;
+  }
+
+  html body#sw7-readable-layout#sw7-readable-layout #sw7-industry-hero[data-sw7-fit-viewport] > .sw7-unified-copy {
+    gap: var(--sw7-fit-gap) !important;
+    zoom: var(--sw7-copy-fit, 1) !important;
+  }
+
+  html body#sw7-readable-layout#sw7-readable-layout #sw7-industry-hero[data-sw7-fit-viewport] :is(.sw7-unified-icon, .sw7-unified-copy > img) {
+    width: auto !important;
+    height: clamp(44px, calc(var(--sw7-hero-room) * .17), 106px) !important;
+    max-width: 100% !important;
+    object-fit: contain !important;
+  }
+
+  html body#sw7-readable-layout#sw7-readable-layout #sw7-industry-hero[data-sw7-fit-viewport] h1 {
+    font-size: clamp(25px, min(4vw, calc(var(--sw7-hero-room) * .106)), 60px) !important;
+    line-height: 1.02 !important;
+  }
+
+  html body#sw7-readable-layout#sw7-readable-layout #sw7-industry-hero[data-sw7-fit-viewport] .sw7-unified-intro {
+    font-size: clamp(15px, min(1.65vw, calc(var(--sw7-hero-room) * .05)), 21px) !important;
+    line-height: 1.35 !important;
+  }
+
+  html body#sw7-readable-layout#sw7-readable-layout #sw7-industry-hero[data-sw7-fit-viewport] > .sw7-unified-visual {
+    height: calc(var(--sw7-hero-room) - 2 * var(--sw7-fit-pad)) !important;
+    min-height: 0 !important;
+  }
+
+  html body#sw7-readable-layout#sw7-readable-layout #sw7-industry-hero[data-sw7-fit-viewport] > .sw7-unified-visual > :is(img, video) {
+    width: auto !important;
+    height: auto !important;
+    max-width: 100% !important;
+    max-height: 100% !important;
+    object-fit: contain !important;
+  }
+}
+
+@media (min-width: 701px) {
+  html body#sw7-readable-layout#sw7-readable-layout :is(#sw7-home-fit, .sw7-nationwide-hero)[data-sw7-fit-viewport] {
+    --sw7-fit-pad: clamp(12px, calc(var(--sw7-hero-room) * .035), 24px);
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr) !important;
+    grid-template-rows: minmax(0, calc(var(--sw7-hero-room) - 2 * var(--sw7-fit-pad))) !important;
+    height: var(--sw7-hero-room) !important;
+    min-height: 0 !important;
+    padding: var(--sw7-fit-pad) 4vw !important;
+    gap: clamp(16px, 3vw, 48px) !important;
+    align-items: center !important;
+  }
+
+  html body#sw7-readable-layout#sw7-readable-layout :is(#sw7-home-fit, .sw7-nationwide-hero)[data-sw7-fit-viewport] > :is(.home-hero-copy, .sw7-new-hero-copy) {
+    grid-area: 1 / 1 !important;
+    position: relative !important;
+    inset: auto !important;
+    width: 100% !important;
+    max-width: none !important;
+    padding: 0 !important;
+    zoom: var(--sw7-copy-fit, 1) !important;
+  }
+
+  html body#sw7-readable-layout#sw7-readable-layout #sw7-home-fit[data-sw7-fit-viewport] .analysis-engine {
+    zoom: var(--sw7-engine-fit, 1) !important;
+  }
+
+  html body#sw7-readable-layout#sw7-readable-layout .sw7-nationwide-hero[data-sw7-fit-viewport] > video {
+    grid-area: 1 / 2 !important;
+    position: relative !important;
+    inset: auto !important;
+    width: 100% !important;
+    height: auto !important;
+    max-height: calc(var(--sw7-hero-room) - 2 * var(--sw7-fit-pad)) !important;
+    object-fit: contain !important;
+  }
+}

@@ -389,3 +389,107 @@ html{scrollbar-gutter:stable}
 
 /* Match the existing intro fit before asynchronous startup. */
 html[data-sw7-fit-page="index"] .sw7-lead-intro{top:var(--sw7-responsive-header-height,86px)!important}
+
+/* Apply the final navigation geometry before the shared menu initializes. */
+.sw7-universal-header a.sw7-universal-brand {
+  -webkit-tap-highlight-color: transparent;
+}
+.sw7-universal-header a.sw7-universal-brand:focus-visible {
+  outline: 2px solid #0784ff !important;
+  outline-offset: 3px;
+}
+.sw7-universal-header a.sw7-universal-brand:active,
+.sw7-universal-header a.sw7-universal-brand:active img {
+  background-color: transparent !important;
+  filter: none !important;
+  opacity: 1 !important;
+  transform: none !important;
+  transition: none !important;
+  animation: none !important;
+}
+@media (min-width: 641px) {
+  html body .sw7-universal-header.sw7-universal-header#sw7-responsive-header nav.sw7-clean-nav.sw7-clean-nav {
+    grid-template-columns: repeat(10, minmax(max-content, 1fr)) !important;
+  }
+  html body .sw7-universal-header.sw7-universal-header#sw7-responsive-header nav.sw7-clean-nav > :is(a,.sw7-clean-item) {
+    width: auto !important;
+    padding-inline: 6px !important;
+  }
+}
+@media (641px <= width < 1400px) {
+  html body .sw7-universal-header.sw7-universal-header#sw7-responsive-header nav.sw7-clean-nav.sw7-clean-nav {
+    display: flex !important;
+  }
+  html body .sw7-universal-header.sw7-universal-header#sw7-responsive-header nav.sw7-clean-nav > :is(a,.sw7-clean-item) {
+    flex: 1 0 auto !important;
+  }
+}
+
+/* Wide icon panels use the desktop header only. */
+@media (min-width: 641px) {
+  html body #sw7-responsive-header .sw7-clean-nav .sw7-visual-dropdown > .sw7-clean-menu.sw7-visual-menu {
+    position: fixed !important;
+    left: var(--sw7-menu-left, 8px) !important;
+    right: auto !important;
+    top: var(--sw7-menu-top, var(--sw7-responsive-header-height)) !important;
+    width: var(--sw7-menu-width, 160px) !important;
+    min-width: 0 !important;
+    max-width: calc(100vw - 16px) !important;
+    max-height: var(--sw7-menu-height, calc(100dvh - var(--sw7-responsive-header-height) - 8px)) !important;
+    padding: var(--sw7-menu-padding, 12px) !important;
+    overflow: auto !important;
+    overscroll-behavior-y: contain;
+    touch-action: pan-y;
+    box-sizing: border-box !important;
+  }
+
+  html body #sw7-responsive-header .sw7-clean-nav .sw7-visual-menu > .sw7-visual-grid {
+    display: grid !important;
+    grid-template-columns: repeat(var(--sw7-menu-columns, 1), var(--sw7-menu-tile-width, 148px)) !important;
+    grid-auto-rows: var(--sw7-menu-row-height, 174px) !important;
+    gap: var(--sw7-menu-gap, 10px) !important;
+    align-items: stretch !important;
+  }
+
+  html body #sw7-responsive-header .sw7-clean-nav .sw7-visual-menu .sw7-visual-tile {
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: flex-start !important;
+    gap: 7px !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    height: auto !important;
+    padding: 8px 6px !important;
+  }
+
+  html body #sw7-responsive-header .sw7-clean-nav .sw7-visual-menu .sw7-visual-art {
+    display: grid !important;
+    place-items: center;
+    flex: none !important;
+    width: 100% !important;
+    height: var(--sw7-menu-art-height, 94px) !important;
+    background-size: contain !important;
+    background-position: center !important;
+  }
+
+  html body #sw7-responsive-header .sw7-clean-nav .sw7-visual-menu .sw7-visual-art img {
+    width: 100% !important;
+    height: 100% !important;
+    max-height: 100% !important;
+    object-fit: contain !important;
+  }
+
+  html body#sw7-readable-layout#sw7-readable-layout #sw7-responsive-header .sw7-clean-nav .sw7-visual-menu .sw7-visual-label {
+    font-size: var(--sw7-menu-label-size, 12px) !important;
+    line-height: 1.2 !important;
+    letter-spacing: .04em !important;
+    margin: 0 !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere;
+  }
+
+  html body #sw7-responsive-header .sw7-clean-nav .sw7-visual-menu .sw7-visual-tile:active {
+    background: #102845 !important;
+    border-color: #0784ff !important;
+  }
+}
