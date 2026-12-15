@@ -20,7 +20,6 @@ html body #sw7-industry-hero .sw7-live-demo.search-stage{width:560px!important;h
 html:has(#sw7-industry-hero) .sw7-market-copy{padding-top:48px!important}
 html:has(#sw7-industry-hero) .sw7-market-inner>p{margin-bottom:28px!important;line-height:1.65!important}
 html:has(#sw7-industry-hero) .sw7-market-inner>h2:not(:first-child){margin-top:36px!important;margin-bottom:22px!important}
-html:has(#sw7-industry-hero) .sw7-market-section{padding-top:40px!important;padding-bottom:40px!important;row-gap:12px!important}
 @media(max-width:700px){
  html body #sw7-industry-hero.sw7-unified-hero{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:16px!important;padding:16px 5vw!important}
  html body #sw7-industry-hero>.sw7-unified-copy{flex:0 0 auto!important;gap:12px!important}

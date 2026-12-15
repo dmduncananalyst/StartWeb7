@@ -42,22 +42,10 @@
 .sw7-practice-card:is(:hover, :focus-visible) .sw7-practice-view { color: #082a4a; }
 .sw7-practice-card:focus-visible { outline: 3px solid #1265a7; outline-offset: 3px; }
 .sw7-practice-page .sw7-unified-copy h1 { font-size: clamp(35px, 5vw, 75px) !important; overflow-wrap: anywhere; }
-/* These H2s are editorial section headings. Match the shared industry H3
-   treatment while retaining H2 semantics directly beneath the hero H1. */
-.sw7-practice-page .sw7-market-copy .sw7-market-inner > :is(.sw7-market-section, .sw7-practice-list) > h2 {
-  max-width: 350px !important;
-  margin: 0 !important;
-  font: 800 clamp(22px, 2.4vw, 30px)/1.18 Arial, sans-serif !important;
-  letter-spacing: -.02em !important;
-}
 .sw7-practice-page .sw7-market-copy .sw7-market-inner > .sw7-practice-list > h2 {
   max-width: 100% !important;
-  margin-block-end: 24px !important;
-}
-@media (max-width: 700px) {
-  .sw7-practice-page .sw7-market-copy .sw7-market-inner > .sw7-market-section > h2 {
-    max-width: 100% !important;
-    margin-block-end: 16px !important;
-  }
+  margin: 0 0 24px !important;
+  font: 800 clamp(22px, 2.4vw, 30px)/1.18 Arial, sans-serif !important;
+  letter-spacing: -.02em !important;
 }
 .sw7-practice-page .sw7-market-copy .sw7-practice-list { padding-inline: 0; }

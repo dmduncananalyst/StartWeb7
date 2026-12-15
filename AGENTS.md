@@ -124,3 +124,17 @@ widths in all applicable languages. Check how margins, padding, container
 dimensions, and breakpoints interact. Verify the intended spacing and
 readability in screenshots and in the browser, and correct discrepancies
 before presenting the work.
+
+## StartWeb7 navigation and article resources
+
+Use https://startweb7.com/ as the reference for navigation appearance and
+behavior. Preserve the approved navigation during unrelated updates. After
+each update, verify the first rendered navigation frame and click through
+representative pages using both local file URLs and a local HTTP server.
+Check desktop, laptop, tablet, reduced windows, and mobile widths.
+
+For individual articles with Resources, use the shared .blog-sources styling.
+Use descriptive, underlined link titles, preserve the original destinations,
+and verify the centered heading, blue divider, and centered links without
+bullets. Leave at least 15 CSS px between links and at least 30 CSS px of
+clear space above and below the section.

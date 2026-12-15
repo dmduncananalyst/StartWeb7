@@ -1,3 +1,16 @@
+/* Finish assembling the local navigation before the new document is painted. */
+if (location.protocol === 'file:' || ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname)) {
+  const gate = document.createElement('link');
+  gate.id = 'sw7-local-navigation-render-gate';
+  gate.rel = 'expect';
+  gate.href = '#sw7-local-navigation-painted';
+  gate.setAttribute('blocking', 'render');
+  document.head.append(gate);
+  document.addEventListener('DOMContentLoaded', () => {
+    if (!gate.hasAttribute('data-navigation-ready')) gate.remove();
+  }, { once: true });
+}
+
 /* Scale complete live demos when the available screen is smaller than their design. */
 (function(){
  'use strict';

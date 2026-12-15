@@ -1,5 +1,5 @@
 $ErrorActionPreference='Stop'
-$pdf=[IO.File]::ReadAllText('C:/Users/Owner/OneDrive/Desktop/StartWeb7_Revised_Page_Copy_Interior_Design_FINAL_REVIEW.pdf',[Text.Encoding]::GetEncoding(28591))
+$pdf=[IO.File]::ReadAllText((Join-Path $env:USERPROFILE 'OneDrive/Desktop/StartWeb7_Revised_Page_Copy_Interior_Design_FINAL_REVIEW.pdf'),[Text.Encoding]::GetEncoding(28591))
 $output=@()
 foreach($m in [regex]::Matches($pdf,'(?s)stream\r?\n(.*?)\r?\nendstream')) {
  $s=[regex]::Replace($m.Groups[1].Value,'\s','') -replace '~>$',''

@@ -3,7 +3,7 @@ import re, json, html, shutil
 from pypdf import PdfReader
 
 ROOT = Path(__file__).resolve().parents[1]
-reader = PdfReader(r'C:\Users\Owner\Downloads\StartWeb7_October_21_Revised_Blogs_With_Photo_Assignments.pdf')
+reader = PdfReader(str(Path.home() / 'Downloads/StartWeb7_October_21_Revised_Blogs_With_Photo_Assignments.pdf'))
 out = ROOT / 'verification/oct21'
 out.mkdir(exist_ok=True)
 pages = [p.extract_text(extraction_mode='layout').strip() for p in reader.pages]
@@ -45,7 +45,7 @@ for index, (file, image, alt, start, end, link, anchor) in enumerate(specs):
     urls = re.findall(r'https?://.*?(?=\s+https?://|\Z)', sources.strip(), re.S)
     urls = [re.sub(r'\s+', '', u) for u in urls]
     src = 'assets/blog/' + __import__('urllib.parse', fromlist=['quote']).quote(image)
-    shutil.copy2(Path(r'C:\Users\Owner\OneDrive\Desktop')/image, ROOT/'assets/blog'/image)
+    shutil.copy2((Path.home() / 'OneDrive/Desktop')/image, ROOT/'assets/blog'/image)
     img = f'<img src="{src}" alt="{esc(alt)}" width="1672" height="941" decoding="async"'
     prose = '\n'.join(f'<{tag}>{esc(value)}</{tag}>' for tag, value in sections)
     # Add a contextual link without changing any supplied words.

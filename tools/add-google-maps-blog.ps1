@@ -49,7 +49,7 @@ function TextBlocks($decoded) {
   if($pieces.Count){[pscustomobject]@{text=($pieces -join ' ').Trim();heading=($block.Value -match '/F2\s+12\s+Tf')}}
  }
 }
-$raw=[Text.Encoding]::GetEncoding(28591).GetString([IO.File]::ReadAllBytes('C:\Users\Owner\Downloads\StartWeb7_Google_Maps_Blog_UPDATED_PHOTO_NAME.pdf'))
+$raw=[Text.Encoding]::GetEncoding(28591).GetString([IO.File]::ReadAllBytes((Join-Path $env:USERPROFILE 'Downloads/StartWeb7_Google_Maps_Blog_UPDATED_PHOTO_NAME.pdf')))
 # Page one contains the approved article and a separate filename correction overlay.
 $pageOne=@(TextBlocks (InflateStream $raw 11))
 $overlay=@(TextBlocks (InflateStream $raw 13))
@@ -87,7 +87,7 @@ for($i=0;$i -lt $sources.Count;$i++){
  $prose+='<li id="source-'+($i+1)+'">'+(Esc $label)+'<br/><a href="'+(Esc $urls[$i])+'">'+(Esc $urls[$i])+'</a></li>'
 }
 $prose+='</ul></section>'
-Copy-Item -LiteralPath (Join-Path 'C:\Users\Owner\OneDrive\Desktop' $photo) -Destination (Join-Path $root ('assets/blog/'+$photo))
+Copy-Item -LiteralPath (Join-Path (Join-Path $env:USERPROFILE 'OneDrive/Desktop') $photo) -Destination (Join-Path $root ('assets/blog/'+$photo))
 $src='assets/blog/'+[uri]::EscapeDataString($photo)
 $url='https://startweb7.com/'+$file
 $imageUrl='https://startweb7.com/'+$src

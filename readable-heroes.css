@@ -50,6 +50,87 @@ html body#sw7-readable-layout [data-sw7-screen-hero] :is(p,.hero-copy,.resource-
  html body#sw7-readable-layout #sw7-home-fit .equation-field{padding:8px!important}
  html body#sw7-readable-layout #sw7-home-fit .analysis-engine{padding:12px!important}
 }
+
+/* Keep both restaurant cards together below the fixed header on smaller screens. */
+@media (min-width: 701px) and (max-width: 1450px),
+       (min-width: 701px) and (max-height: 900px) {
+  html body#sw7-readable-layout#sw7-readable-layout .sw7-restaurant-cards {
+    --sw7-restaurant-gap: clamp(14px, 2vw, 24px);
+    --sw7-restaurant-copy-room: 158px;
+    --sw7-restaurant-padding: clamp(10px, 2svh, 20px);
+    --sw7-restaurant-room: calc(100svh - var(--sw7-responsive-header-height, 155px) - 2 * var(--sw7-restaurant-padding));
+    padding-block: var(--sw7-restaurant-padding) !important;
+  }
+
+  html body#sw7-readable-layout#sw7-readable-layout .sw7-restaurant-cards .sw7-practice-grid {
+    grid-template-columns: repeat(2, minmax(0, min(640px, calc((100% - var(--sw7-restaurant-gap)) / 2), max(180px, calc((var(--sw7-restaurant-room) - var(--sw7-restaurant-copy-room)) * 1.5)))));
+    justify-content: center;
+    gap: var(--sw7-restaurant-gap);
+  }
+
+  html body#sw7-readable-layout#sw7-readable-layout .sw7-restaurant-cards .sw7-practice-card {
+    inline-size: 100%;
+    max-block-size: none;
+  }
+
+  html body#sw7-readable-layout#sw7-readable-layout .sw7-restaurant-cards .sw7-practice-card > img {
+    flex: none;
+    width: 100%;
+    height: auto;
+    aspect-ratio: auto;
+    object-fit: contain !important;
+  }
+
+  html body#sw7-readable-layout#sw7-readable-layout .sw7-restaurant-cards .sw7-practice-card > div {
+    flex: 1 0 auto;
+    gap: clamp(5px, 1svh, 10px);
+    padding: clamp(8px, 1.8svh, 16px) clamp(10px, 1.5vw, 18px);
+  }
+
+  html body#sw7-readable-layout#sw7-readable-layout .sw7-restaurant-cards .sw7-practice-card h3 {
+    font-size: clamp(17px, 3.6svh, 25px) !important;
+    line-height: 1.2 !important;
+  }
+
+  html body#sw7-readable-layout#sw7-readable-layout .sw7-restaurant-cards .sw7-practice-card p {
+    font-size: clamp(13px, 2.85svh, 18px) !important;
+    line-height: 1.4 !important;
+  }
+}
+@media (1120px <= width <= 1450px), (min-width: 1451px) and (max-height: 900px) {
+  html body#sw7-readable-layout#sw7-readable-layout .sw7-restaurant-cards {
+    --sw7-restaurant-width: min(1304px, calc(100vw - 72px));
+    width: var(--sw7-restaurant-width);
+    max-width: none;
+    margin-inline: calc((100% - var(--sw7-restaurant-width)) / 2);
+  }
+}
+html body#sw7-readable-layout[data-sw7-fit-page="restaurants"] .sw7-market-copy:has(.sw7-restaurant-cards) {
+  padding-block-start: 0 !important;
+}
+@media (min-width: 900px) and (max-height: 620px) {
+  html body#sw7-readable-layout#sw7-readable-layout .sw7-restaurant-cards {
+    --sw7-restaurant-width: min(1560px, calc(100vw - 64px));
+    width: var(--sw7-restaurant-width);
+    max-width: none;
+    margin-inline: calc((100% - var(--sw7-restaurant-width)) / 2);
+  }
+  html body#sw7-readable-layout#sw7-readable-layout .sw7-restaurant-cards .sw7-practice-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  html body#sw7-readable-layout#sw7-readable-layout .sw7-restaurant-cards .sw7-practice-card {
+    display: grid;
+    grid-template-columns: minmax(0, min(54%, 1.5 * var(--sw7-restaurant-room))) minmax(0, 1fr);
+    align-items: center;
+  }
+  html body#sw7-readable-layout#sw7-readable-layout .sw7-restaurant-cards .sw7-practice-card > div {
+    align-self: stretch;
+    align-items: center;
+    text-align: center;
+    padding-block: clamp(12px, 4svh, 24px);
+    gap: 7px;
+  }
+}
 @media(max-width:360px){
  html body#sw7-readable-layout #sw7-home-fit .journey-stage{font-size:10px!important}
  html body#sw7-readable-layout #sw7-home-fit .journey-node{width:34px!important;height:34px!important}
@@ -176,5 +257,50 @@ html body#sw7-readable-layout [data-sw7-screen-hero] :is(p,.hero-copy,.resource-
     height: auto !important;
     max-height: calc(var(--sw7-hero-room) - 2 * var(--sw7-fit-pad)) !important;
     object-fit: contain !important;
+  }
+}
+/* Fit industry cards in short desktop and tablet windows below the fixed header. */
+@media (min-width: 701px) and (max-height: 720px) {
+  html body#sw7-readable-layout#sw7-readable-layout :is(.sw7-industry-card, .sw7-practice-card) {
+    --sw7-card-room: calc(100svh - var(--sw7-responsive-header-height, 155px) - 24px);
+    box-sizing: border-box;
+    max-block-size: var(--sw7-card-room);
+  }
+
+  html body#sw7-readable-layout#sw7-readable-layout .sw7-industry-card {
+    min-block-size: min(260px, var(--sw7-card-room)) !important;
+  }
+
+  html body#sw7-readable-layout#sw7-readable-layout .sw7-industry-card::before {
+    background-size: contain !important;
+    transform: none !important;
+  }
+
+  html body#sw7-readable-layout#sw7-readable-layout .sw7-practice-card > img {
+    flex: none;
+    width: 100%;
+    height: auto;
+    aspect-ratio: auto;
+    object-fit: contain !important;
+  }
+
+  html body#sw7-readable-layout#sw7-readable-layout .sw7-practice-card {
+    inline-size: min(100%, max(190px, calc((var(--sw7-card-room) - 194px) * 1.5)));
+    justify-self: center;
+    max-block-size: none;
+  }
+
+  html body#sw7-readable-layout#sw7-readable-layout .sw7-practice-card > div {
+    flex: 1 0 auto;
+    padding: clamp(10px, 2svh, 16px) clamp(12px, 2vw, 18px);
+  }
+
+  html body#sw7-readable-layout#sw7-readable-layout .sw7-practice-card h3 {
+    font-size: clamp(18px, 4svh, 24px) !important;
+  }
+
+  html body#sw7-readable-layout#sw7-readable-layout .sw7-practice-card p {
+    font-size: clamp(14px, 3svh, 18px) !important;
+    line-height: 1.45 !important;
   }
 }

@@ -1,13 +1,10 @@
 function sw7AppendPreparedStyle(node){if(node.tagName==='STYLE'&&Array.from(document.querySelectorAll('style[data-loading-source]')).some(s=>s.textContent===node.textContent))return;if(node.tagName==='LINK'&&node.rel==='stylesheet'&&Array.from(document.querySelectorAll('link[rel=stylesheet]')).some(s=>new URL(s.href).pathname===new URL(node.href).pathname))return;document.head.appendChild(node);}
 function sw7HomeHref(pageUrl) {
   const current = new URL(pageUrl || document.baseURI);
-  return /^(www\.)?startweb7\.com$/i.test(current.hostname)
-    ? '/'
-    : new URL('index.html', current).href;
+  return current.protocol === 'file:' ? new URL('index.html', current).href : '/';
 }
 
-// Run after this script finishes building the shared navigation.
-Promise.resolve().then// Keep hosted routes intact and resolve them inside the checkout in direct file previews.
+// Keep hosted routes intact and resolve them inside the checkout in direct file previews.
 if (location.protocol === 'file:') {
   function sw7ResolveLocalLink(link) {
     const href = link.getAttribute('href');
@@ -28,14 +25,6 @@ if (location.protocol === 'file:') {
 }
 
 (function () {
-  const homeHref = sw7HomeHref();
-  if (homeHref === '/') return;
-  document.querySelectorAll('a[href="/"]').forEach(function (link) {
-    link.href = homeHref;
-  });
-});
-
-(function () {
   // Remember a click made while the shared chat script is still loading.
   document.addEventListener('click', function (event) {
     var trigger = event.target.closest && event.target.closest('a,button,[data-open-home-chat]');
@@ -51,9 +40,8 @@ if (location.protocol === 'file:') {
 (function () {
   const previousUniversalHeader = document.querySelector('.sw7-universal-header');
   const previousUniversalLogo = previousUniversalHeader && previousUniversalHeader.querySelector('.sw7-universal-brand img')
-    ? previousUniversalHeader.querySelector('.sw7-universal-brand img').cloneNode(true)
+    ? previousUniversalHeader.querySelector('.sw7-universal-brand img')
     : null;
-  if (previousUniversalHeader) previousUniversalHeader.remove();
   document.querySelectorAll('.sw7-mobile-overlay,.sw7-compact-overlay').forEach(function (oldOverlay) { oldOverlay.remove(); });
   document.body.classList.remove('sw7-menu-open', 'sw7-compact-menu-open');
   {
@@ -64,8 +52,14 @@ if (location.protocol === 'file:') {
     const brand = document.createElement('a');
     brand.className = 'sw7-universal-brand';
     brand.href = sw7HomeHref();
+    brand.addEventListener('click', function (event) {
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
+      sessionStore.setItem('sw7PaymentPhoneIntroSeenV1', '1');
+      sessionStore.removeItem('sw7RestoreMenuRequested');
+    });
     if (sourceLogo) {
-      const logo = sourceLogo.cloneNode(true);
+      const keepDecodedLogo = previousUniversalLogo && matchMedia('(max-width:640px)').matches && (location.protocol === 'file:' || ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname));
+      const logo = keepDecodedLogo ? sourceLogo : sourceLogo.cloneNode(true);
       logo.removeAttribute('class');
       logo.removeAttribute('style');
       brand.appendChild(logo);
@@ -122,7 +116,8 @@ if (location.protocol === 'file:') {
       'body > .page > header.header',
       'body > .page > header.topbar'
     ].join(',')).forEach(function (oldNav) { oldNav.remove(); });
-    document.body.insertBefore(header, document.body.firstChild);
+    if (previousUniversalHeader?.isConnected) previousUniversalHeader.replaceWith(header);
+    else document.body.insertBefore(header, document.body.firstChild);
     header.insertAdjacentElement('afterend', compactMenuOverlay);
     /* Keep the shared header behind the paint gate until its layout and
        menu artwork styles have been installed below. */
@@ -1149,44 +1144,80 @@ if (!document.querySelector('script[data-sw7-redesign]')) {
   const top = Math.max(trigger.bottom, screenTop + inset);
   const availableWidth = Math.max(0, screenWidth - 2 * inset);
   const availableHeight = Math.max(0, screenBottom - top - inset);
-  // Reserve enough width for a standard scrollbar without squeezing its tiles.
-  const scrollbarSpace = 17;
-  const sizes = [
-   {tile: 148, art: 106, font: 12, row: 174, gap: 10, padding: 12},
-   {tile: 130, art: 94, font: 12, row: 162, gap: 10, padding: 12},
-   {tile: 112, art: 80, font: 10, row: 139, gap: 8, padding: 7}
-  ];
-  let size, columns;
-  // Size every panel against Industry, regardless of its own item count.
-  for (const candidate of sizes) {
-   size = candidate;
-   const frame = 2 * size.padding + 2;
-   const maxColumns = Math.min(industryCount, Math.max(1, Math.floor(
-    (availableWidth - frame - scrollbarSpace + size.gap) / (size.tile + size.gap)
-   )));
-   const rows = Math.ceil(industryCount / maxColumns);
-   columns = Math.ceil(industryCount / rows);
-   if (frame + rows * size.row + (rows - 1) * size.gap <= availableHeight) break;
-  }
+  const labels = [...nav.querySelectorAll('.sw7-visual-label')];
+  const sample = getComputedStyle(labels[0]);
+  const measure = document.createElement('canvas').getContext('2d');
+  const font = screenWidth < 800 ? 11 : 12;
+  measure.font = `${sample.fontWeight} ${font}px ${sample.fontFamily}`;
+  const textWidth = text => measure.measureText(text).width + text.length * font * .04;
+  const words = labels.map(label => label.textContent.trim().split(/\s+/));
+  const minimumTile = Math.ceil(Math.max(...words.flat().map(textWidth))) + 14;
 
-  columns = Math.min(columns, grid.children.length);
-  const rows = Math.ceil(grid.children.length / columns);
-  const frame = 2 * size.padding + 2;
-  const needsScroll = frame + rows * size.row + (rows - 1) * size.gap > availableHeight;
-  const width = frame + columns * size.tile + (columns - 1) * size.gap + (needsScroll ? scrollbarSpace : 0);
+  const sizing = height => {
+   const gap = height >= 480 ? 10 : 7;
+   const padding = height >= 480 ? 12 : 8;
+   const tilePadding = height >= 480 ? 8 : 5;
+   const labelGap = height >= 480 ? 7 : 5;
+   const frame = padding * 2 + 2;
+   let best;
+   for (let columns = 1; columns <= industryCount; columns++) {
+    const tile = Math.min(148, Math.floor((availableWidth - frame - gap * (columns - 1)) / columns));
+    if (tile < minimumTile) break;
+    const rows = Math.ceil(industryCount / columns);
+    const lines = Math.max(...words.map(label => {
+     let line = '', count = 1;
+     for (const word of label) {
+      const next = line ? line + ' ' + word : word;
+      if (textWidth(next) > tile - 14) { count++; line = word; }
+      else line = next;
+     }
+     return count;
+    }));
+    const textHeight = Math.ceil(lines * font * 1.2);
+    const decoration = 2 * tilePadding + labelGap + textHeight + 3;
+    const rowRoom = Math.floor((height - frame - gap * (rows - 1)) / rows);
+    const art = Math.min(106, tile - 12, rowRoom - decoration);
+    if (!best || art > best.art) {
+     best = {columns, tile, art, row: art + decoration, gap, padding, tilePadding, labelGap};
+    }
+   }
+   return best;
+  };
+
+  const desktopColumns = Math.ceil(industryCount / Math.ceil(industryCount / Math.max(1, Math.floor(
+   (availableWidth - 26 - 17 + 10) / 158
+  ))));
+  const desktopRows = Math.ceil(industryCount / desktopColumns);
+  const preserveDesktop = screenWidth >= 1500 && availableHeight >= 640 &&
+   26 + desktopRows * 174 + (desktopRows - 1) * 10 <= availableHeight;
+  let height = availableHeight;
+  let menuTop = top;
+  let size = preserveDesktop
+   ? {columns: desktopColumns, tile: 148, art: 106, row: 174, gap: 10, padding: 12, tilePadding: 8, labelGap: 7}
+   : sizing(height);
+  if (!preserveDesktop && size.art < 28) {
+   height = screenBottom - screenTop - 2 * inset;
+   menuTop = screenTop + inset;
+   size = sizing(height);
+  }
+  const columns = Math.min(size.columns, grid.children.length);
+  const width = 2 * size.padding + 2 + columns * size.tile + (columns - 1) * size.gap;
   const preferred = (trigger.left + trigger.right - width) / 2;
   const left = Math.max(screenLeft + inset, Math.min(preferred, screenLeft + screenWidth - inset - width));
-  menu.style.setProperty('--sw7-menu-top', top + 'px');
+  menu.toggleAttribute('data-sw7-fitted-menu', !preserveDesktop);
+  menu.style.setProperty('--sw7-menu-top', menuTop + 'px');
   menu.style.setProperty('--sw7-menu-left', left + 'px');
-  menu.style.setProperty('--sw7-menu-height', availableHeight + 'px');
+  menu.style.setProperty('--sw7-menu-height', height + 'px');
   menu.style.setProperty('--sw7-menu-width', width + 'px');
   menu.style.setProperty('--sw7-menu-columns', columns);
   menu.style.setProperty('--sw7-menu-tile-width', size.tile + 'px');
   menu.style.setProperty('--sw7-menu-row-height', size.row + 'px');
   menu.style.setProperty('--sw7-menu-gap', size.gap + 'px');
   menu.style.setProperty('--sw7-menu-padding', size.padding + 'px');
+  menu.style.setProperty('--sw7-menu-tile-padding', size.tilePadding + 'px');
+  menu.style.setProperty('--sw7-menu-label-gap', size.labelGap + 'px');
   menu.style.setProperty('--sw7-menu-art-height', size.art + 'px');
-  menu.style.setProperty('--sw7-menu-label-size', size.font + 'px');
+  menu.style.setProperty('--sw7-menu-label-size', font + 'px');
  };
 
  const setOpen=(item,open)=>{
@@ -1538,3 +1569,23 @@ document.documentElement.classList.remove('sw7-nav-pending');
   hours.innerHTML = '<strong>Business Hours</strong><p>Monday-Friday: 6:30am–5pm PST</p><p>Saturday &amp; Sunday: Closed</p>';
   footer.classList.add('sw7-contact-layout');
 })();
+
+const sw7LocalNavigationGate = document.getElementById('sw7-local-navigation-render-gate');
+if (sw7LocalNavigationGate) {
+  const logo = document.querySelector('.sw7-universal-brand img');
+  sw7LocalNavigationGate.setAttribute('data-navigation-ready', '');
+  const logoFallback = setTimeout(() => sw7LocalNavigationGate.remove(), 900);
+  const releaseNavigation = () => {
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      clearTimeout(logoFallback);
+      sw7LocalNavigationGate.remove();
+    }));
+  };
+  Promise.resolve(logo?.decode()).catch(() => {}).finally(() => {
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', releaseNavigation, { once: true });
+    } else {
+      releaseNavigation();
+    }
+  });
+}

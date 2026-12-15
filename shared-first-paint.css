@@ -437,9 +437,7 @@ html[data-sw7-fit-page="index"] .sw7-lead-intro{top:var(--sw7-responsive-header-
     max-width: calc(100vw - 16px) !important;
     max-height: var(--sw7-menu-height, calc(100dvh - var(--sw7-responsive-header-height) - 8px)) !important;
     padding: var(--sw7-menu-padding, 12px) !important;
-    overflow: auto !important;
-    overscroll-behavior-y: contain;
-    touch-action: pan-y;
+    overflow: visible !important;
     box-sizing: border-box !important;
   }
 
@@ -455,11 +453,11 @@ html[data-sw7-fit-page="index"] .sw7-lead-intro{top:var(--sw7-responsive-header-
     display: flex !important;
     flex-direction: column !important;
     justify-content: flex-start !important;
-    gap: 7px !important;
+    gap: var(--sw7-menu-label-gap, 7px) !important;
     min-width: 0 !important;
     min-height: 0 !important;
     height: auto !important;
-    padding: 8px 6px !important;
+    padding: var(--sw7-menu-tile-padding, 8px) 6px !important;
   }
 
   html body #sw7-responsive-header .sw7-clean-nav .sw7-visual-menu .sw7-visual-art {
@@ -485,7 +483,33 @@ html[data-sw7-fit-page="index"] .sw7-lead-intro{top:var(--sw7-responsive-header-
     letter-spacing: .04em !important;
     margin: 0 !important;
     white-space: normal !important;
-    overflow-wrap: anywhere;
+    overflow-wrap: normal !important;
+    word-break: normal !important;
+    hyphens: none !important;
+  }
+
+  html body #sw7-responsive-header .sw7-clean-nav [data-sw7-fitted-menu].sw7-visual-menu > .sw7-visual-grid {
+    display: flex !important;
+    flex-flow: row wrap !important;
+    justify-content: center !important;
+  }
+
+  html body #sw7-responsive-header .sw7-clean-nav [data-sw7-fitted-menu].sw7-visual-menu .sw7-visual-tile {
+    box-sizing: border-box !important;
+    flex: 0 0 var(--sw7-menu-tile-width) !important;
+    width: var(--sw7-menu-tile-width) !important;
+    height: var(--sw7-menu-row-height) !important;
+  }
+
+  html body #sw7-responsive-header .sw7-clean-nav [data-sw7-fitted-menu].sw7-visual-menu .sw7-visual-art {
+    grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  }
+
+  html body #sw7-responsive-header .sw7-clean-nav [data-sw7-fitted-menu].sw7-visual-menu .sw7-visual-art img {
+    min-width: 0 !important;
+    min-height: 0 !important;
+    max-width: 100% !important;
+    max-height: var(--sw7-menu-art-height) !important;
   }
 
   html body #sw7-responsive-header .sw7-clean-nav .sw7-visual-menu .sw7-visual-tile:active {

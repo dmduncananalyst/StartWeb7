@@ -9,10 +9,42 @@ html body#sw7-readable-layout#sw7-readable-layout .sw7-home-industry-copy h3{wid
 html body#sw7-readable-layout#sw7-readable-layout .sw7-home-industry-card:is(:hover,:focus-visible,:active){background-color:#0784ff!important;outline-color:#0784ff!important}
 html body#sw7-readable-layout#sw7-readable-layout .sw7-home-industry-card:is(:hover,:focus-visible,:active) .sw7-home-industry-view{color:#0784ff!important;border-color:#0784ff!important}
 html body#sw7-readable-layout#sw7-readable-layout .sw7-home-industry-view{position:static!important;display:inline-flex!important;align-items:center!important;flex:none!important;width:auto!important;height:auto!important;min-height:26px!important;margin:0!important;font-size:13px!important;line-height:1.2!important;white-space:nowrap!important;opacity:1!important;visibility:visible!important;transform:none!important}
+html body#sw7-readable-layout[data-sw7-page="home"] #sw7-home-fit .home-hero-copy > :is(.home-flow, p) {
+  text-align: center !important;
+  margin-inline: auto !important;
+}
+html body#sw7-readable-layout[data-sw7-page="home"] #sw7-home-fit .home-flow > span {
+  display: flex !important;
+  justify-content: center !important;
+}
+html body#sw7-readable-layout[data-sw7-page="home"] .sw7-home-services {
+  padding-block-end: 30px !important;
+}
+html body#sw7-readable-layout[data-sw7-page="home"] .sw7-home-services .home-service.seo,
+html body#sw7-readable-layout[data-sw7-page="home"] .sw7-home-services .home-service.seo .home-service-copy {
+  padding-block-end: 0 !important;
+}
+html body#sw7-readable-layout[data-sw7-page="home"] .sw7-home-services .home-service.seo .home-service-copy > p:last-child {
+  margin-block-end: 0 !important;
+}
+html body#sw7-readable-layout[data-sw7-page="home"] .sw7-home-services + .sw7-home-industries.sw7-redesign-section {
+  padding-block-start: 30px !important;
+}
+
 /* About has one dominant heading; its supporting line uses the body-copy size. */
 html body#sw7-readable-layout#sw7-readable-layout #sw7-industry-hero.sw7-about-hero{grid-template-columns:minmax(0,.8fr) minmax(0,1.55fr)!important}
 html body#sw7-readable-layout#sw7-readable-layout #sw7-industry-hero.sw7-about-hero .sw7-about-label{font:900 clamp(38px,4vw,68px)/1.05 Arial,sans-serif!important;color:#0784ff!important;text-align:center!important;margin:0!important}
-html body#sw7-readable-layout#sw7-readable-layout #sw7-industry-hero.sw7-about-hero .sw7-about-tagline{font:400 22px/1.5 Arial,sans-serif!important;margin:0!important;width:100%!important;text-align:left!important}
+html body#sw7-readable-layout#sw7-readable-layout #sw7-industry-hero.sw7-about-hero .sw7-about-tagline{font:400 22px/1.5 Arial,sans-serif!important;margin:0!important;width:100%!important;text-align:center!important}
+html body#sw7-readable-layout#sw7-readable-layout #sw7-industry-hero.sw7-about-hero .sw7-unified-intro{
+  margin-inline:auto!important;
+}
+html body#sw7-readable-layout#sw7-readable-layout #sw7-industry-hero.sw7-about-hero .sw7-unified-intro p{
+  text-align:center!important;
+}
+html body#sw7-readable-layout#sw7-readable-layout #sw7-industry-hero.sw7-about-hero .sw7-unified-actions{
+  justify-content:center!important;
+  margin-inline:auto!important;
+}
 @media(max-width:900px){
  /* Restore the original two compact portfolio columns; only the controls are smaller. */
  html body#sw7-readable-layout#sw7-readable-layout .work-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-template-rows:none!important;grid-auto-rows:auto!important;gap:7px!important}

@@ -228,10 +228,17 @@
 .sw7-coverage-heading img{display:block;object-fit:contain;flex:0 0 96px}
 .sw7-support-coverage .sw7-coverage-heading h2{font:800 clamp(30px,3.4vw,48px)/1.1 Arial,Helvetica,sans-serif;letter-spacing:-.035em;margin:0;color:#081420;text-transform:none}
 .sw7-coverage-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:64px}
-.sw7-coverage-option{border:0;border-top:3px solid #0784ff;border-radius:0;background:none;padding:22px 0 0;box-shadow:none}
+:root {
+  --sw7-coverage-divider: 3px solid #0784ff;
+  --sw7-coverage-option-padding: 22px 0 0;
+  --sw7-coverage-heading-font: 800 27px/1.2 Arial, Helvetica, sans-serif;
+  --sw7-coverage-description-font: 400 17px/1.65 Arial, Helvetica, sans-serif;
+}
+
+.sw7-coverage-option{border:0;border-top:var(--sw7-coverage-divider);border-radius:0;background:none;padding:var(--sw7-coverage-option-padding);box-shadow:none}
 .sw7-support-coverage .sw7-coverage-status{font:700 13px/1.4 Arial,Helvetica,sans-serif;color:#0062b9;margin:0 0 14px}
-.sw7-support-coverage h3{font:800 27px/1.2 Arial,Helvetica,sans-serif;color:#081420;letter-spacing:-.025em;margin:0 0 20px;text-transform:none}
-.sw7-support-coverage p{font:400 17px/1.65 Arial,Helvetica,sans-serif;color:#31495e;max-width:460px;margin:0 0 20px}
+.sw7-support-coverage h3{font:var(--sw7-coverage-heading-font);color:#081420;letter-spacing:-.025em;margin:0 0 20px;text-transform:none}
+.sw7-support-coverage p{font:var(--sw7-coverage-description-font);color:#31495e;max-width:460px;margin:0 0 20px}
 .sw7-support-coverage .sw7-coverage-time{font-size:21px;line-height:1.5;color:#081420}
 .sw7-coverage-button{display:inline-flex;gap:20px;align-items:center;min-height:48px;box-sizing:border-box;padding:14px 20px;background:#0077ed;border:2px solid #0077ed;color:#fff;border-radius:5px;font:700 15px/1.3 Arial,Helvetica,sans-serif;text-decoration:none}
 .sw7-coverage-button:hover{background:#005bbb;border-color:#005bbb}.sw7-coverage-button:focus-visible{outline:3px solid #081420;outline-offset:4px}
@@ -258,7 +265,10 @@
 .sw7-redesign-section.sw7-redesign-section.sw7-redesign-section .sw7-article-library .resource-icon{width:100px!important;height:100px!important}
 .sw7-redesign-section.sw7-redesign-section.sw7-redesign-section .sw7-article-library .resource-icon :is(svg,img){width:80px!important;height:80px!important;max-width:none!important}
 .sw7-coverage-heading{flex-direction:column;text-align:center}.sw7-coverage-heading img{width:120px;height:120px;flex-basis:120px}
-.sw7-coverage-options{grid-template-columns:1fr;gap:30px;max-width:760px;margin:auto;text-align:center}.sw7-support-coverage p{margin-left:auto;margin-right:auto}
+.sw7-coverage-options{grid-template-columns:1fr;gap:30px;max-width:760px;margin:auto;text-align:center}
+
+
+.sw7-support-coverage p{margin-left:auto;margin-right:auto}
 @media(max-width:620px){.sw7-rebuilt{padding:40px 22px}.sw7-rebuilt-intro{margin-bottom:16px}.sw7-service-detail{padding:30px 0}.sw7-rebuilt .sw7-service-detail img{width:104px;height:104px}.sw7-rebuilt .sw7-service-detail p{font-size:18px}.sw7-service-detail ul{gap:10px 18px}.sw7-redesign-section.sw7-redesign-section.sw7-redesign-section .sw7-article-library .resource-story{grid-template-columns:1fr!important}.sw7-coverage-heading img{width:104px;height:104px;flex-basis:104px}}
 
 /* Compact footer spacing, with comfortable touch targets. */
@@ -303,4 +313,246 @@
  .essentials-hero>div:first-child{display:flex;flex-direction:column;align-items:stretch}
  .essentials-hero :is(.growth-title,.competitive-title){order:-2;width:100%!important;max-width:100%!important;margin:0!important;text-align:center!important;white-space:nowrap!important;font-size:clamp(30px,9.2vw,42px)!important;line-height:1.05!important;letter-spacing:-.055em!important}
  .essentials-hero .sw7-plan-graphic{order:-1;width:min(150px,40vw);height:auto;max-height:185px;margin:24px auto 28px!important;object-position:center}
+}
+
+
+/* Text sections share the Website Support typography and blue border. */
+html :is(body, #sw7-readable-layout) :is(.sw7-market-inner,.sw7-new-content-inner):has(>.sw7-market-section),
+html :is(body, #sw7-readable-layout) .sw7-growth-reading > .sw7-reading-grid {
+  --sw7-editorial-heading-size: clamp(21px, calc(16px + .65vw), 27px);
+  --sw7-editorial-paragraph-size: clamp(15px, calc(13px + .25vw), 17px);
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: clamp(12px, 1.6vw, 24px) !important;
+}
+:is(.sw7-market-inner,.sw7-new-content-inner):has(>.sw7-market-section) > :not(.sw7-market-section) {
+  grid-column: 1 / -1;
+}
+html :is(body, #sw7-readable-layout) .sw7-market-section {
+  box-sizing: border-box;
+  min-width: 0;
+  grid-column: span 2;
+  border: 1px solid #0784ff;
+  padding: clamp(14px, 2vw, 30px) !important;
+  text-align: center;
+}
+@media (min-width: 651px) {
+  html :is(body, #sw7-readable-layout) :is(.sw7-market-inner,.sw7-new-content-inner):has(> h2:first-child) > .sw7-market-section:nth-child(odd of .sw7-market-section):not(:has(~ .sw7-market-section)),
+  html :is(body, #sw7-readable-layout) :is(.sw7-market-inner,.sw7-new-content-inner):not(:has(> h2:first-child)) > .sw7-market-section:nth-child(even of .sw7-market-section):not(:has(~ .sw7-market-section)) {
+    grid-column: 2 / span 2;
+  }
+}
+html :is(body, #sw7-readable-layout) .sw7-market-section.sw7-market-section.sw7-market-section > :is(h2,h3),
+html :is(body, #sw7-readable-layout) .sw7-growth-reading .sw7-reading-panel > h2,
+html :is(body, #sw7-readable-layout) .sw7-market-inner.sw7-market-inner.sw7-market-inner:has(>.sw7-market-section) > h2:first-child {
+  font: var(--sw7-coverage-heading-font) !important;
+  font-size: var(--sw7-editorial-heading-size) !important;
+  color: #081420 !important;
+  letter-spacing: -.025em !important;
+  text-transform: none !important;
+  text-align: center !important;
+  max-width: none !important;
+  margin: 0 0 14px !important;
+}
+html :is(body, #sw7-readable-layout) .sw7-market-section > p,
+html :is(body, #sw7-readable-layout) .sw7-market-section > div > p,
+html :is(body, #sw7-readable-layout) .sw7-growth-reading .sw7-reading-panel > p,
+html :is(body, #sw7-readable-layout) .sw7-market-inner:has(>.sw7-market-section) > p.sw7-market-lead {
+  font: var(--sw7-coverage-description-font) !important;
+  font-size: var(--sw7-editorial-paragraph-size) !important;
+  color: #31495e !important;
+  text-align: center !important;
+  max-width: 68ch !important;
+  margin: 0 auto 14px !important;
+}
+html :is(body, #sw7-readable-layout) .sw7-market-section > p:last-child,
+html :is(body, #sw7-readable-layout) .sw7-market-section > div > p:last-child {
+  margin-block-end: 0 !important;
+}
+@media (max-width: 650px) {
+  html :is(body, #sw7-readable-layout) :is(.sw7-market-inner,.sw7-new-content-inner):has(>.sw7-market-section),
+html :is(body, #sw7-readable-layout) .sw7-growth-reading > .sw7-reading-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  html :is(body, #sw7-readable-layout) .sw7-market-section {
+    grid-column: 1;
+  }
+}
+
+/* Keep Nationwide's existing post-hero text outside the topics. */
+html body:has(.sw7-nationwide-hero) .sw7-hero-details p {
+  font: var(--sw7-coverage-description-font) !important;
+  text-align: center;
+  margin-inline: auto;
+}
+
+/* A page without a separate lead uses its first existing text topic as the intro. */
+html :is(body, #sw7-readable-layout) :is(.sw7-market-inner,.sw7-new-content-inner):not(:has(> h2:first-child)) > .sw7-market-section:nth-child(1 of .sw7-market-section) {
+  grid-column: 1 / -1;
+  border: 0;
+  padding: 0 !important;
+}
+
+/* Business Growth articles use the same reading proportions as service topics. */
+html :is(body, #sw7-readable-layout) .article-wrap.sw7-growth-reading {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1080px) !important;
+  justify-content: center;
+  background: #f3f6fa !important;
+}
+html :is(body, #sw7-readable-layout) .sw7-growth-reading > .sw7-reading-grid {
+  max-width: 1080px !important;
+}
+html :is(body, #sw7-readable-layout) .sw7-growth-reading .sw7-reading-panel {
+  grid-column: span 2;
+  padding: clamp(14px, 2vw, 30px) !important;
+  border: 1px solid #0784ff !important;
+  text-align: center;
+}
+html :is(body, #sw7-readable-layout) .sw7-growth-reading .sw7-reading-panel:first-child {
+  grid-column: 1 / -1;
+  border: 0 !important;
+  padding: 0 !important;
+}
+html :is(body, #sw7-readable-layout) .sw7-growth-reading .sw7-reading-panel > p:last-child {
+  margin-block-end: 0 !important;
+}
+@media (min-width: 651px) {
+  html :is(body, #sw7-readable-layout) .sw7-growth-reading .sw7-reading-panel:last-child:nth-child(even):not(:first-child) {
+    grid-column: 2 / span 2;
+  }
+}
+@media (max-width: 650px) {
+  html :is(body, #sw7-readable-layout) .sw7-growth-reading > .sw7-reading-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  html :is(body, #sw7-readable-layout) .sw7-growth-reading .sw7-reading-panel {
+    grid-column: 1;
+  }
+}
+
+/* Individual blog articles share the centered Website Support typography.
+   Keep the article header, archive cards and Business Growth content separate. */
+html :is(body, #sw7-readable-layout) main:has(> .blog-article > .blog-prose) {
+  background: #f3f6fa;
+}
+html :is(body, #sw7-readable-layout) main:has(.blog-prose) .blog-heading {
+  text-align: center;
+}
+html :is(body, #sw7-readable-layout) main:has(.blog-prose) .blog-heading :is(h1,p) {
+  margin-inline: auto;
+  text-align: center;
+}
+html :is(body, #sw7-readable-layout) main .blog-article .blog-article-cover {
+  margin-inline: auto !important;
+}
+html :is(body, #sw7-readable-layout) main .blog-article .blog-article-cover > img,
+html :is(body, #sw7-readable-layout) main .blog-prose img {
+  display: block;
+  max-width: 100%;
+  height: auto !important;
+  margin-inline: auto !important;
+  object-fit: contain !important;
+}
+html :is(body, #sw7-readable-layout) main .blog-article .blog-prose {
+  --sw7-article-width: min(900px, 82vw);
+  --sw7-article-heading-size: 27px;
+  --sw7-article-description-size: 17px;
+  box-sizing: border-box;
+  width: min(100%, var(--sw7-article-width)) !important;
+  max-width: var(--sw7-article-width) !important;
+  margin-inline: auto !important;
+  text-align: center;
+}
+html :is(body, #sw7-readable-layout) main .blog-prose :is(h2,h3,h4) {
+  font: var(--sw7-coverage-heading-font) !important;
+  font-size: var(--sw7-article-heading-size) !important;
+  color: #081420 !important;
+  letter-spacing: -.025em !important;
+  text-transform: none !important;
+  text-align: center !important;
+  margin: 0 auto 20px !important;
+  max-width: none !important;
+}
+html :is(body, #sw7-readable-layout) main .blog-prose :is(h2,.blog-sources > h2) {
+  margin-block-start: 30px !important;
+  padding: var(--sw7-coverage-option-padding) !important;
+  border-top: var(--sw7-coverage-divider);
+}
+html :is(body, #sw7-readable-layout) main .blog-prose :is(p,li,figcaption) {
+  font: var(--sw7-coverage-description-font) !important;
+  font-size: var(--sw7-article-description-size) !important;
+  color: #31495e !important;
+  text-align: center !important;
+  max-width: var(--sw7-article-line-width, 100%) !important;
+  margin-inline: auto !important;
+}
+html :is(body, #sw7-readable-layout) main .blog-prose p {
+  margin-block: 0 20px !important;
+}
+html :is(body, #sw7-readable-layout) main .blog-prose :is(ul,ol) {
+  max-width: var(--sw7-article-line-width, 100%);
+  margin-inline: auto;
+  padding-inline-start: 0;
+  list-style-position: inside;
+}
+html :is(body, #sw7-readable-layout) main .blog-prose figure {
+  margin-inline: auto;
+  text-align: center;
+}
+@media (max-width: 700px) {
+  html :is(body, #sw7-readable-layout) main .blog-article .blog-prose {
+    --sw7-article-width: 760px;
+    --sw7-article-line-width: 460px;
+    --sw7-article-heading-size: clamp(23px, calc(18px + 1.3vw), 27px);
+    --sw7-article-description-size: clamp(15px, calc(13px + .6vw), 17px);
+  }
+}
+
+@media (max-width: 700px) {
+  html :is(body, #sw7-readable-layout) .sw7-lawyers-intro > .sw7-market-inner > :is(h2,.sw7-market-lead) {
+    text-align: center !important;
+  }
+}
+
+html :is(body, #sw7-readable-layout) main .blog-article .blog-sources {
+  display: flow-root;
+  width: min(100%, 760px);
+  margin: 30px auto !important;
+  text-align: center;
+}
+html :is(body, #sw7-readable-layout) main .blog-article .blog-sources > h2 {
+  font: var(--sw7-coverage-heading-font) !important;
+  color: #081420 !important;
+  letter-spacing: -.025em !important;
+  text-transform: none !important;
+  margin: 0 0 20px !important;
+  padding: var(--sw7-coverage-option-padding) !important;
+  border-top: var(--sw7-coverage-divider);
+}
+html :is(body, #sw7-readable-layout) main .blog-article .blog-sources :is(ul,ol) {
+  display: grid;
+  gap: 15px;
+  list-style: none;
+  max-width: 460px;
+  margin: 0 auto;
+  padding: 0;
+}
+html :is(body, #sw7-readable-layout) main .blog-article .blog-sources li {
+  margin: 0;
+  font: var(--sw7-coverage-description-font) !important;
+}
+html :is(body, #sw7-readable-layout) main .blog-article .blog-sources a {
+  text-decoration: underline;
+  text-underline-offset: .15em;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 700px) {
+  html :is(body, #sw7-readable-layout) main .blog-article .blog-sources > h2 {
+    font-size: clamp(23px, calc(18px + 1.3vw), 27px) !important;
+  }
+  html :is(body, #sw7-readable-layout) main .blog-article .blog-sources li {
+    font-size: clamp(15px, calc(13px + .6vw), 17px) !important;
+  }
 }

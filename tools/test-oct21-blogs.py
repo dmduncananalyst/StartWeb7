@@ -53,7 +53,7 @@ with sync_playwright() as p:
         context.close()
     browser.close()
 for r in records:
-    original=Path(r'C:\Users\Owner\OneDrive\Desktop')/r['image']
+    original=(Path.home() / 'OneDrive/Desktop')/r['image']
     assert hashlib.sha256(original.read_bytes()).digest()==hashlib.sha256((ROOT/'assets/blog'/r['image']).read_bytes()).digest()
     assert sum(e.text=='https://startweb7.com/'+r['file'] for e in tree.findall('.//{*}loc'))==1
     assert len(re.findall(r'<article class="blog-card oct21-card">(?:(?!</article>).)*href="'+re.escape(r['file'])+'"',archive,re.S))==1

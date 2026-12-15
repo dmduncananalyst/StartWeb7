@@ -4,7 +4,7 @@ Set-Location $root
 $utf8 = New-Object System.Text.UTF8Encoding($false)
 function WriteUtf8($path, $value) { [IO.File]::WriteAllText((Join-Path $root $path), $value, $utf8) }
 function Esc($value) { [Net.WebUtility]::HtmlEncode($value) }
-$md = [IO.File]::ReadAllText('C:\Users\Owner\OneDrive\Desktop\startweb7_revised_blogs_with_image_names.md')
+$md = [IO.File]::ReadAllText((Join-Path $env:USERPROFILE 'OneDrive/Desktop/startweb7_revised_blogs_with_image_names.md'))
 $template = [IO.File]::ReadAllText((Join-Path $root 'how-craigslist-kept-its-1990s-look-and-outlived-prettier-rivals.html'))
 $archive = [IO.File]::ReadAllText((Join-Path $root 'blog.html'))
 $sections = [regex]::Split($md, '(?m)^## ARTICLE \d+: ')[1..3]
@@ -57,7 +57,7 @@ foreach ($i in 0..2) {
  $cover = ''; $cardImage = ''; $imageMeta = ''
  if ($images[$i]) {
   $name = $images[$i]
-  Copy-Item -LiteralPath (Join-Path 'C:\Users\Owner\OneDrive\Desktop' $name) -Destination (Join-Path $root "assets/blog/$name")
+  Copy-Item -LiteralPath (Join-Path (Join-Path $env:USERPROFILE 'OneDrive/Desktop') $name) -Destination (Join-Path $root "assets/blog/$name")
   $src = 'assets/blog/' + [uri]::EscapeDataString($name)
   $width = if ($i -eq 2) {1536} else {1672}
   $height = if ($i -eq 2) {1024} else {941}
@@ -69,7 +69,7 @@ foreach ($i in 0..2) {
  }
  if ($i -eq 0) {
   $support = 'Retro Flash Welcome Workspace.png'
-  Copy-Item -LiteralPath (Join-Path 'C:\Users\Owner\OneDrive\Desktop' $support) -Destination (Join-Path $root "assets/blog/$support")
+  Copy-Item -LiteralPath (Join-Path (Join-Path $env:USERPROFILE 'OneDrive/Desktop') $support) -Destination (Join-Path $root "assets/blog/$support")
   $prose = $prose.Replace('<h2>When Video Learned to Live in the Browser</h2>', '<figure class="blog-article-cover"><img src="assets/blog/Retro%20Flash%20Welcome%20Workspace.png" alt="A colorful retro Macromedia Flash welcome page displayed on a laptop" width="1672" height="941" loading="lazy" decoding="async"/></figure><h2>When Video Learned to Live in the Browser</h2>')
  }
  $head = '<title>' + (Esc $title) + ' | StartWeb7</title><meta name="description" content="' + (Esc $description) + '"/><link rel="canonical" href="' + $url + '"/>'
