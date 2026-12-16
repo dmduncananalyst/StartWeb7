@@ -49,3 +49,53 @@
   letter-spacing: -.02em !important;
 }
 .sw7-practice-page .sw7-market-copy .sw7-practice-list { padding-inline: 0; }
+
+/* Keep longer practice lists at the two-card width of the Restaurants grid. */
+.sw7-card-directory .sw7-practice-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, max(230px, 50% - 12px)), 1fr));
+}
+.sw7-card-directory .sw7-practice-card:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+  justify-self: center;
+  max-width: calc((100% - var(--sw7-restaurant-gap, 24px)) / 2);
+  width: 100%;
+}
+.sw7-card-directory .sw7-practice-grid { container-type: inline-size; }
+@container (width < 484px) {
+  .sw7-card-directory .sw7-practice-card:last-child:nth-child(odd) { max-width: none; }
+}
+
+/* The Lawyers grid sits outside the market copy wrapper. */
+.sw7-market-copy + .sw7-card-directory {
+  width: min(1080px, 100% - 48px);
+  padding-inline: 0;
+}
+
+@media (max-width: 620px) {
+  .sw7-market-copy + .sw7-card-directory { width: calc(100% - 40px); }
+}
+#sw7-readable-layout .sw7-card-directory > .sw7-redesign-section {
+  display: contents !important;
+}
+
+/* Extend the short-window Restaurants layout to the existing tablet and laptop range. */
+@media (701px <= width <= 1450px) {
+  .sw7-card-directory .sw7-practice-card {
+    display: grid;
+    grid-template-columns: minmax(0, min(54%, 1.5 * var(--sw7-restaurant-room))) minmax(0, 1fr);
+    align-items: center;
+  }
+  html body#sw7-readable-layout#sw7-readable-layout .sw7-card-directory .sw7-practice-card > div {
+    align-self: stretch;
+    align-items: center;
+    text-align: center;
+    padding-block: clamp(12px, 4svh, 24px);
+    gap: 7px;
+  }
+}
+@media (701px <= width < 1120px) and (height > 620px), (701px <= width < 900px) {
+  html body#sw7-readable-layout#sw7-readable-layout .sw7-card-directory .sw7-practice-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sw7-card-directory .sw7-practice-card:last-child:nth-child(odd) { max-width: none; }
+}

@@ -488,7 +488,7 @@ html[data-sw7-fit-page="index"] .sw7-lead-intro{top:var(--sw7-responsive-header-
     hyphens: none !important;
   }
 
-  html body #sw7-responsive-header .sw7-clean-nav [data-sw7-fitted-menu].sw7-visual-menu > .sw7-visual-grid {
+  html body #sw7-responsive-header .sw7-clean-nav [data-sw7-fitted-menu].sw7-visual-menu:not(.sw7-industries-visual-menu) > .sw7-visual-grid {
     display: flex !important;
     flex-flow: row wrap !important;
     justify-content: center !important;
@@ -515,5 +515,12 @@ html[data-sw7-fit-page="index"] .sw7-lead-intro{top:var(--sw7-responsive-header-
   html body #sw7-responsive-header .sw7-clean-nav .sw7-visual-menu .sw7-visual-tile:active {
     background: #102845 !important;
     border-color: #0784ff !important;
+  }
+}
+
+/* The compact Industries drawer has two columns. */
+@media (max-width: 640px) {
+  .sw7-industries-visual-menu a[href*="/industries/fitness/"] {
+    grid-area: 7 / 2 !important;
   }
 }

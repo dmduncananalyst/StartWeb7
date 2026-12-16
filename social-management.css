@@ -52,6 +52,15 @@
 
 /* Service introduction and pricing use the site's prose and offer components. */
 #sw7-pricing.social-service { padding-top: 40px }
+#sw7-pricing.social-service > h1 {
+  font: 900 clamp(38px, 4vw, 68px)/1.02 Arial, Helvetica, sans-serif;
+  letter-spacing: -.04em;
+  color: #081420;
+  text-align: center;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+  margin: 0 auto 36px;
+}
 #sw7-pricing .social-intro {
   max-width: min(900px,82vw);
   margin: auto;
@@ -59,7 +68,7 @@
   padding: 22px 0 30px;
   text-align: center;
 }
-#sw7-pricing .social-intro h1, .social-service h2, .client-portfolio h2 {
+.social-service h2, .client-portfolio h2 {
   font: var(--sw7-coverage-heading-font);
   color: #081420;
   letter-spacing: -.025em;
@@ -130,7 +139,6 @@
   .social-service .sw7-offer-summary { text-align: center }
 }
 @media (max-width: 700px) {
-  #sw7-pricing .social-intro h1 { font-size: clamp(23px, 18px + 1.3vw, 27px) }
   #sw7-pricing .social-intro p, .client-entry p {
     font-size: clamp(15px, 13px + .6vw, 17px) !important;
     max-width: 460px;
