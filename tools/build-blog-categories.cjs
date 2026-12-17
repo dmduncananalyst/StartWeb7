@@ -130,7 +130,12 @@ const landing = '<nav class="sw7-category-index" aria-label="Blog categories">\n
 ).join('\n') + '\n</nav>';
 pages.set('blog.html', withContent(landing));
 for (const [file, html] of pages) save(file, html);
-const sitemap = load('sitemap.xml').replace(/\s*<!--[ ]sw7-blog-categories[ ]-->[\s\S]*?<!--[ ]\/sw7-blog-categories[ ]-->/, '');
-const entries = routes.map(file => '  <url><loc>' + origin + file + '</loc></url>').join('\n');
+const previousSitemap = load('sitemap.xml');
+const lastModified = new Map(
+  [...previousSitemap.matchAll(/<loc>([^<]+)<\/loc>\s*(<lastmod>[^<]+<\/lastmod>)/g)]
+    .map(([, url, date]) => [url, date])
+);
+const sitemap = previousSitemap.replace(/\s*<!--[ ]sw7-blog-categories[ ]-->[\s\S]*?<!--[ ]\/sw7-blog-categories[ ]-->/, '');
+const entries = routes.map(file => '  <url><loc>' + origin + file + '</loc>' + (lastModified.get(origin + file) || '') + '</url>').join('\n');
 save('sitemap.xml', sitemap.replace(/\s*<\/urlset>/, '\n  <!-- sw7-blog-categories -->\n' + entries + '\n  <!-- /sw7-blog-categories -->\n</urlset>'));
 console.log('Built ' + routes.length + ' category pages for ' + cards.length + ' existing articles.');
