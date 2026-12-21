@@ -19,7 +19,8 @@
      return child.getBoundingClientRect().bottom;
     }));
     var compactLegalVideo = unified.hasAttribute("data-sw7-fit-legal-video") && matchMedia("(max-width: 1400px)").matches;
-    if ((!compactLegalVideo && contentBottom + scrollY <= innerHeight + 1) || available < 250) return;
+    var tabletVideo = unified.hasAttribute("data-sw7-fit-tablet-video") && matchMedia("(max-width: 1050px)").matches;
+    if ((!compactLegalVideo && !tabletVideo && contentBottom + scrollY <= innerHeight + 1) || available < 250) return;
     unified.style.setProperty('--sw7-hero-room', Math.floor(available) + 'px');
     unified.setAttribute('data-sw7-fit-viewport', '');
     var copy = unified.querySelector('.sw7-unified-copy,.home-hero-copy,.sw7-new-hero-copy');

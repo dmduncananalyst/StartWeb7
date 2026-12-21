@@ -6,6 +6,20 @@
   }
 
   var configs={
+  "website-redesign.html": {
+    "category": "Service",
+    "questions": [
+        "Please provide the link to your current website.",
+        "How many pages are you looking to redesign?",
+        "Do you feel that your products and services are clearly represented on your current website?",
+        "Are you looking for a completely new design or updates to your current design?",
+        "Do you want to keep your existing content or have it rewritten?",
+        "Are there any additional pages or features you would like to include?",
+        "Do you have any examples of websites you like?",
+        "When would you like your redesigned website completed?"
+    ],
+    "interest": "Website"
+},
   "index.html": {
     "category": "Home",
     "questions": [
@@ -596,6 +610,7 @@
   var config=configs[chatPageKey]||configs['index.html'];
   // Every destination has its own invitation; the chat retains that page's questions.
   var specificInvitations={
+    "website-redesign.html": ["","","Request a Custom Quote"],
     "index.html": [
         "",
         "",
@@ -897,6 +912,9 @@
     {key:'website',question:'What is your website address? If you don’t have one, write N/A.',placeholder:'Website address or N/A',type:'text',autocomplete:'url'},
     {key:'phone',question:'What is your phone number? This is optional.',placeholder:'Phone number or Skip',type:'text',autocomplete:'tel'}
   ];
+  if(pageKey==='website-redesign.html'){
+    contactQuestions=contactQuestions.filter(function(item){return item.key!=='website';});
+  }
   function showContact(){
     if(contactIndex>=contactQuestions.length){
       composer.hidden=true;
@@ -924,13 +942,15 @@
   }
   function nextWithText(value){
     if(step==='details'&&contactQuestions[contactIndex].key==='contact'&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)){bot('Enter a valid email address.');return;}
-    if(step==='details'&&contactQuestions[contactIndex].key==='website'&&!/^(n\/?a|none|no website)$/i.test(value)){
+    var redesignURL=pageKey==='website-redesign.html'&&step==='questions'&&questionIndex===0;
+    if(redesignURL||step==='details'&&contactQuestions[contactIndex].key==='website'&&!/^(n\/?a|none|no website)$/i.test(value)){
       var website=value.match(/^https?:\/\//i)?value:'https://'+value;
       try{
         var parsed=new URL(website);
         if(!/^https?:$/.test(parsed.protocol)||!/^([a-z0-9-]+\.)+[a-z]{2,}$/i.test(parsed.hostname))throw new Error('Invalid website');
       }catch(error){bot('Enter a website address like example.com, or write N/A if you do not have one.');return;}
     }
+    if(redesignURL)answers.website=website;
     message(value,'user');
     if(step==='questions'){
       answers.responses.push({question:config.questions[questionIndex],answer:value});

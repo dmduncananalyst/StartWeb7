@@ -338,7 +338,7 @@ html :is(body, #sw7-readable-layout) .sw7-market-section {
 }
 @media (min-width: 651px) {
   html :is(body, #sw7-readable-layout) :is(.sw7-market-inner,.sw7-new-content-inner):has(> h2:first-child) > .sw7-market-section:nth-child(odd of .sw7-market-section):not(:has(~ .sw7-market-section)),
-  html :is(body, #sw7-readable-layout) :is(.sw7-market-inner,.sw7-new-content-inner):not(:has(> h2:first-child)) > .sw7-market-section:nth-child(even of .sw7-market-section):not(:has(~ .sw7-market-section)) {
+  html :is(body, #sw7-readable-layout) :is(.sw7-market-inner,.sw7-new-content-inner):not(.sw7-quote-grid):not(:has(> h2:first-child)) > .sw7-market-section:nth-child(even of .sw7-market-section):not(:has(~ .sw7-market-section)) {
     grid-column: 2 / span 2;
   }
 }
@@ -387,7 +387,7 @@ html body:has(.sw7-nationwide-hero) .sw7-hero-details p {
 }
 
 /* A page without a separate lead uses its first existing text topic as the intro. */
-html :is(body, #sw7-readable-layout) :is(.sw7-market-inner,.sw7-new-content-inner):not(:has(> h2:first-child)) > .sw7-market-section:nth-child(1 of .sw7-market-section) {
+html :is(body, #sw7-readable-layout) :is(.sw7-market-inner,.sw7-new-content-inner):not(.sw7-quote-grid):not(:has(> h2:first-child)) > .sw7-market-section:nth-child(1 of .sw7-market-section) {
   grid-column: 1 / -1;
   border: 0;
   padding: 0 !important;
@@ -554,5 +554,15 @@ html :is(body, #sw7-readable-layout) main .blog-article .blog-sources a {
   }
   html :is(body, #sw7-readable-layout) main .blog-article .blog-sources li {
     font-size: clamp(15px, calc(13px + .6vw), 17px) !important;
+  }
+}
+@media (min-width:1600px) {
+  html body[data-sw7-page="about"] .sw7-rebuilt :is(.sw7-rebuilt-intro,.sw7-rebuilt-statement,.sw7-service-details,.sw7-service-detail p) {
+    width:100%!important;
+    max-width:1200px!important;
+    margin-inline:auto!important;
+  }
+  html :is(body, #sw7-readable-layout) main .blog-article .blog-prose {
+    --sw7-article-width:1200px;
   }
 }

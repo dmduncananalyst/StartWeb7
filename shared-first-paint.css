@@ -524,3 +524,7 @@ html[data-sw7-fit-page="index"] .sw7-lead-intro{top:var(--sw7-responsive-header-
     grid-area: 7 / 2 !important;
   }
 }
+
+/* Use the existing light blue reading surface behind transparent sections. */
+html body#sw7-readable-layout:not(.sw7-new-page,.catering-page),html body.sw7-feature-page{background-color:#f3f6fa}
+html body .city-section:nth-of-type(even),html body .sw7-new-content{background-color:#f3f6fa}
