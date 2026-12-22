@@ -1,8 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://startweb7.com/</loc>
-    <lastmod>2026-12-19</lastmod>
+    <loc>https://startweb7.com/</loc><lastmod>2026-12-21</lastmod>
   </url>
   <url>
     <loc>https://startweb7.com/about.html</loc>
@@ -822,24 +821,33 @@
 <url><loc>https://startweb7.com/business-ownership.html</loc><lastmod>2026-12-19</lastmod></url>
 <url><loc>https://startweb7.com/company-definition.html</loc><lastmod>2026-12-19</lastmod></url>
 <url><loc>https://startweb7.com/definition-of-company.html</loc><lastmod>2026-12-19</lastmod></url>
+<url><loc>https://startweb7.com/claude-ai.html</loc><lastmod>2026-12-20</lastmod></url>
+<url><loc>https://startweb7.com/perplexity-ai.html</loc><lastmod>2026-12-20</lastmod></url>
+<url><loc>https://startweb7.com/ai-platforms.html</loc><lastmod>2026-12-20</lastmod></url>
+<url><loc>https://startweb7.com/best-ai-chatbots.html</loc><lastmod>2026-12-20</lastmod></url>
+<url><loc>https://startweb7.com/ai-tools-for-business.html</loc><lastmod>2026-12-20</lastmod></url>
+
+<url><loc>https://startweb7.com/website-redesign.html</loc><lastmod>2026-12-21</lastmod></url>
   <!-- sw7-blog-categories -->
   <url><loc>https://startweb7.com/blog-category-website-design.html</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://startweb7.com/blog-category-website-design-page-2.html</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://startweb7.com/blog-category-search-engine-optimization.html</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://startweb7.com/blog-category-search-engine-optimization-page-2.html</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://startweb7.com/blog-category-ai-search-and-aeo.html</loc><lastmod>2026-12-20</lastmod></url>
-  <url><loc>https://startweb7.com/blog-category-digital-marketing.html</loc><lastmod>2026-12-18</lastmod></url>
-  <url><loc>https://startweb7.com/blog-category-digital-marketing-page-2.html</loc><lastmod>2026-12-18</lastmod></url>
-  <url><loc>https://startweb7.com/blog-category-lead-generation.html</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://startweb7.com/blog-category-ai-search-and-aeo-page-2.html</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://startweb7.com/blog-category-digital-marketing.html</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://startweb7.com/blog-category-digital-marketing-page-2.html</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://startweb7.com/blog-category-lead-generation.html</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://startweb7.com/blog-category-lead-generation-page-2.html</loc><lastmod>2026-12-22</lastmod></url>
   <url><loc>https://startweb7.com/blog-category-google-business-profile.html</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://startweb7.com/blog-category-google-business-profile-page-2.html</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://startweb7.com/blog-category-business-ownership.html</loc><lastmod>2026-12-19</lastmod></url>
   <!-- /sw7-blog-categories -->
-<url><loc>https://startweb7.com/claude-ai.html</loc><lastmod>2026-12-20</lastmod></url>
-<url><loc>https://startweb7.com/perplexity-ai.html</loc><lastmod>2026-12-20</lastmod></url>
-<url><loc>https://startweb7.com/ai-platforms.html</loc><lastmod>2026-12-20</lastmod></url>
-<url><loc>https://startweb7.com/best-ai-chatbots.html</loc><lastmod>2026-12-20</lastmod></url>
-<url><loc>https://startweb7.com/ai-tools-for-business.html</loc><lastmod>2026-12-20</lastmod></url>
-<url><loc>https://startweb7.com/blog-category-ai-search-and-aeo-page-2.html</loc><lastmod>2026-12-20</lastmod></url>
-<url><loc>https://startweb7.com/website-redesign.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://startweb7.com/lead-generation.html</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://startweb7.com/lead-generation-agency.html</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://startweb7.com/lead-generation-real-estate.html</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://startweb7.com/lead-generation-companies.html</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://startweb7.com/lead-generation-website.html</loc><lastmod>2026-12-22</lastmod></url>
+<url><loc>https://startweb7.com/digital-marketing.html</loc><lastmod>2026-12-22</lastmod></url>
+<url><loc>https://startweb7.com/digital-marketing-agency.html</loc><lastmod>2026-12-22</lastmod></url>
 </urlset>
