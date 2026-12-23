@@ -96,3 +96,14 @@ body[data-sw7-page="home"] .journey-white{--journey:#d8e1ea}
   body[data-sw7-page="home"] .journey-cell:not(:last-child) .journey-node{margin-top:4px}
   body[data-sw7-page="home"] .equation-noise{padding:4px;opacity:.22}
 }
+
+/* Phone layout shares the service section palette and the field's continuous gradient. */
+@media (width < 600px) {
+  html body#sw7-readable-layout #sw7-home-fit { background:var(--sw7-ink,#081420)!important }
+  #sw7-home-fit .analysis-engine { box-shadow:none }
+  #sw7-home-fit .journey-label { background:transparent }
+  #sw7-home-fit .journey-light { --journey:var(--sw7-blue,#0784ff) }
+  html body#sw7-readable-layout #sw7-home-fit .journey-cell:first-child .journey-node b {
+    font-size:clamp(10px,3.1vw,12px)!important;
+  }
+}
