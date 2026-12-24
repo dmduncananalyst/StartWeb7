@@ -361,7 +361,7 @@ html{scrollbar-gutter:stable}
 
 /* Keep readable laptop links and measure dropdown space from each parent. */
 @media(min-width:641px){
-  html{--sw7-responsive-header-height:143px}
+  html{--sw7-responsive-header-height:133px}
   html[data-sw7-fit-page][data-sw7-fit-page] body{padding-top:var(--sw7-responsive-header-height)!important}
   html[data-sw7-fit-page] body .sw7-universal-header.sw7-universal-header.sw7-universal-header{height:var(--sw7-responsive-header-height)!important;grid-template-rows:74px auto!important;align-content:start!important}
   html .sw7-universal-header .sw7-clean-nav .sw7-visual-dropdown>.sw7-clean-menu{position:fixed!important;left:var(--sw7-menu-left,0px)!important;right:auto!important;top:var(--sw7-menu-top,132px)!important;width:var(--sw7-menu-width,160px)!important;max-width:calc(100vw - 16px)!important;max-height:var(--sw7-menu-height,calc(100dvh - var(--sw7-responsive-header-height) - 8px))!important;overscroll-behavior:contain}
@@ -370,7 +370,7 @@ html{scrollbar-gutter:stable}
   html .sw7-universal-header .sw7-clean-nav .sw7-visual-dropdown.open>.sw7-clean-menu{pointer-events:auto!important}
 }
 @media(min-width:1641px){
-  html{--sw7-responsive-header-height:155px}
+  html{--sw7-responsive-header-height:145px}
   html[data-sw7-fit-page] body .sw7-universal-header.sw7-universal-header.sw7-universal-header{grid-template-rows:86px auto!important}
 }
 @media(min-width:641px){

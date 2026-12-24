@@ -328,12 +328,16 @@ html :is(body, #sw7-readable-layout) .sw7-growth-reading > .sw7-reading-grid {
 :is(.sw7-market-inner,.sw7-new-content-inner):has(>.sw7-market-section) > :not(.sw7-market-section) {
   grid-column: 1 / -1;
 }
+/* Industry and service boxes keep the original border + padding inset. */
+.sw7-market-inner > .sw7-market-section {
+  --market-border-width: 8px;
+}
 html :is(body, #sw7-readable-layout) .sw7-market-section {
   box-sizing: border-box;
   min-width: 0;
   grid-column: span 2;
-  border: 1px solid #0784ff;
-  padding: clamp(14px, 2vw, 30px) !important;
+  border: var(--market-border-width, 1px) solid #0784ff;
+  padding: calc(clamp(14px, 2vw, 30px) + 1px - var(--market-border-width, 1px)) !important;
   text-align: center;
 }
 @media (min-width: 651px) {

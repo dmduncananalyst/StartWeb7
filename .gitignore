@@ -96,3 +96,6 @@
 /.local-qa/
 /verification/blogs-20261112/browser-verification.json
 /verification/full-frame/papertrail-frame-results.json
+
+# Use the Pages exclusion list for production builds.
+/.nojekyll

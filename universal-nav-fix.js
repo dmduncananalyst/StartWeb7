@@ -1438,7 +1438,7 @@ document.documentElement.classList.remove('sw7-nav-pending');
 (function(){const style=document.createElement("style");style.id="sw7-responsive-nav-geometry";style.textContent=`
 /* Keep readable laptop links and measure dropdown space from each parent. */
 @media(min-width:641px){
-  html{--sw7-responsive-header-height:143px}
+  html{--sw7-responsive-header-height:133px}
   html[data-sw7-fit-page][data-sw7-fit-page] body{padding-top:var(--sw7-responsive-header-height)!important}
   html[data-sw7-fit-page] body .sw7-universal-header.sw7-universal-header.sw7-universal-header{height:var(--sw7-responsive-header-height)!important;grid-template-rows:74px auto!important;align-content:start!important}
   html .sw7-universal-header .sw7-clean-nav .sw7-visual-dropdown>.sw7-clean-menu{position:fixed!important;left:var(--sw7-menu-left,0px)!important;right:auto!important;top:var(--sw7-menu-top,132px)!important;width:var(--sw7-menu-width,160px)!important;max-width:calc(100vw - 16px)!important;max-height:var(--sw7-menu-height,calc(100dvh - var(--sw7-responsive-header-height) - 8px))!important;overscroll-behavior:contain}
@@ -1447,7 +1447,7 @@ document.documentElement.classList.remove('sw7-nav-pending');
   html .sw7-universal-header .sw7-clean-nav .sw7-visual-dropdown.open>.sw7-clean-menu{pointer-events:auto!important}
 }
 @media(min-width:1641px){
-  html{--sw7-responsive-header-height:155px}
+  html{--sw7-responsive-header-height:145px}
   html[data-sw7-fit-page] body .sw7-universal-header.sw7-universal-header.sw7-universal-header{grid-template-rows:86px auto!important}
 }
 @media(min-width:641px){
@@ -1478,7 +1478,7 @@ document.documentElement.classList.remove('sw7-nav-pending');
     if (options.querySelector('.hours-option')) return;
     var hours = document.createElement('div');
     hours.className = 'contact-option hours-option';
-    hours.innerHTML = '<span class="contact-label">HOURS</span><dl class="hours-list"><dt>Monday-Friday</dt><dd>6:30am-5pm PST</dd><dt>Saturday</dt><dd>Closed</dd><dt>Sunday</dt><dd>Closed</dd></dl>';
+    hours.innerHTML = '<span class="contact-label">HOURS</span><dl class="hours-list"><dt>Monday-Friday:</dt> <dd>6:30am-5pm PST</dd><dt>Saturday</dt><dd>Closed</dd><dt>Sunday</dt><dd>Closed</dd></dl>';
     options.appendChild(hours);
   });
   var style = document.createElement('style');
@@ -1490,6 +1490,7 @@ document.documentElement.classList.remove('sw7-nav-pending');
 (function () {
   var footer=document.querySelector('.global-contact-block');
   if(!footer)return;
+  if(document.querySelector('main article.blog-prose'))return;
   var strip=document.querySelector('.sw7-bottom-cta-pair');
   if(!strip){
     strip=document.createElement('section');
@@ -1595,7 +1596,7 @@ document.documentElement.classList.remove('sw7-nav-pending');
   footer.prepend(contactGroup);
   contactGroup.append(groups[0][1], groups[1][1]);
   const hours = footer.querySelector('.hours-option');
-  hours.innerHTML = '<strong>Business Hours</strong><p>Monday-Friday: 6:30am–5pm PST</p><p>Saturday &amp; Sunday: Closed</p>';
+  hours.innerHTML = '<strong>Business Hours</strong><p>Monday-Friday: 6:30am-5pm PST</p><p>Saturday &amp; Sunday: Closed</p>';
   footer.classList.add('sw7-contact-layout');
 })();
 

@@ -1,7 +1,7 @@
 /* Fit the remaining legacy opening sections against the actual navigation. */
 (function(){
  function init(){
-  var unified = document.querySelector('#sw7-industry-hero,#sw7-home-fit,.sw7-nationwide-hero');
+  var unified = document.querySelector('#sw7-industry-hero,#sw7-home-video,#sw7-home-fit,.sw7-nationwide-hero');
   if (unified) {
    var desktop = matchMedia('(min-width: 701px)');
    var raf = 0;

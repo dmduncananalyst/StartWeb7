@@ -79,6 +79,8 @@ function decorate(page, category, number, posts) {
     .replace(/<meta content="[^"]*" property="og:description"\/?\s*>/, '<meta property="og:description" content="' + escape(description) + '">')
     .replace(/<meta content="[^"]*" property="og:url"\/?\s*>/, '<meta property="og:url" content="' + url + '">')
     .replace(/(<script type="application\/ld\+json">)\{"@context": "https:\/\/schema\.org", "@type": "Blog"[\s\S]*?(<\/script>)/, '$1' + structured + '$2')
+    .replace(/<meta content="[^"]*" name="twitter:title"\/?>/, '<meta content="' + escape(title) + '" name="twitter:title"/>')
+    .replace(/<meta content="[^"]*" name="twitter:description"\/?>/, '<meta content="' + escape(description) + '" name="twitter:description"/>')
     .replace('</head>', '<script defer src="blog-category-pagination.js"></script></head>');
 }
 function pager(current, total, route) {

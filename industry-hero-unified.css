@@ -35,3 +35,83 @@ html:has(#sw7-industry-hero) .sw7-market-inner>h2:not(:first-child){margin-top:3
 html body #sw7-industry-hero .sw7-live-demo.sw7-proto-industries{width:560px!important;min-height:0!important;height:auto!important;padding:24px!important;box-sizing:border-box!important}
 html body #sw7-industry-hero .sw7-proto-industries .proto-body{height:auto!important;min-height:0!important}
 @media(max-width:700px){html body #sw7-industry-hero .sw7-live-demo.sw7-proto-industries{width:var(--demo-mobile-width,350px)!important;padding:16px!important}}
+
+/* Approved industry examples follow the editorial paragraph typography. */
+html body main .sw7-industry-content ol.sw7-examples {
+  list-style: decimal outside;
+  padding-inline-start: 2em;
+  margin: 0;
+}
+html body main .sw7-industry-content ol.sw7-examples > li {
+  display: list-item;
+  font: var(--sw7-coverage-description-font);
+  font-size: var(--sw7-editorial-paragraph-size);
+  color: #31495e;
+  overflow-wrap: break-word;
+  text-align: start;
+  margin: 0;
+  padding-inline-start: .25em;
+}
+html body main .sw7-industry-content ol.sw7-examples > li + li,
+html body main .sw7-industry-content ol.sw7-examples + p { margin-top: 14px !important; }
+
+/* Stacked industry copy. Keep the opening and any directory cards unboxed. */
+html body main #sw7-industry-hero ~ .sw7-market-copy:has(> .sw7-industry-content) {
+  padding-inline: 5% !important;
+  --industry-inset: 32px;
+}
+html body main #sw7-industry-hero ~ .sw7-market-copy .sw7-industry-content {
+  width: 100% !important;
+  max-width: 1440px !important;
+  margin-inline: auto !important;
+  grid-template-columns: minmax(0, 1fr) !important;
+  gap: 24px !important;
+}
+html body main #sw7-industry-hero ~ .sw7-market-copy .sw7-industry-content > .sw7-market-section {
+  grid-column: 1 / -1 !important;
+  width: 100%;
+  padding: calc(var(--industry-inset) + 1px - var(--market-border-width, 1px)) !important;
+}
+html body main #sw7-industry-hero ~ .sw7-market-copy .sw7-industry-content :is(h2,h3,p):not(.sw7-practice-card *) {
+  max-width: none !important;
+  margin: 0 auto 16px !important;
+  text-align: center !important;
+}
+html body main #sw7-industry-hero ~ .sw7-market-copy .sw7-industry-content > :is(h2,p),
+html body main #sw7-industry-hero ~ .sw7-market-copy .sw7-industry-content .sw7-market-section p:last-child {
+  margin-bottom: 0 !important;
+}
+html body main #sw7-industry-hero ~ .sw7-market-copy .sw7-industry-content hr {
+  width: 100%;
+  height: 0;
+  margin: 24px 0;
+  border: 0;
+  border-top: 1px solid #0784ff;
+}
+@media (max-width: 1023px) {
+  html body main #sw7-industry-hero ~ .sw7-market-copy:has(> .sw7-industry-content) {
+    padding-inline: 4% !important;
+    --industry-inset: 24px;
+  }
+}
+@media (max-width: 650px) {
+  html body main #sw7-industry-hero ~ .sw7-market-copy:has(> .sw7-industry-content) {
+    padding-inline: 16px !important;
+    --industry-inset: 16px;
+  }
+}
+
+/* Numbered examples on industry pages only. */
+html body main .sw7-industry-content ol.sw7-blog-examples {
+  padding-inline: 0;
+  margin-bottom: 49px;
+  list-style-position: inside;
+}
+html body main .sw7-industry-content ol.sw7-blog-examples > li {
+  text-align: center;
+  padding-inline: 0;
+}
+.sw7-industry-content .sw7-service-examples > li::marker,
+.sw7-industry-content .sw7-service-examples > li > strong {
+  font-weight: 700;
+}
