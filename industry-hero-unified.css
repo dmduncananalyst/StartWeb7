@@ -71,6 +71,17 @@ html body main #sw7-industry-hero ~ .sw7-market-copy .sw7-industry-content > .sw
   grid-column: 1 / -1 !important;
   width: 100%;
   padding: calc(var(--industry-inset) + 1px - var(--market-border-width, 1px)) !important;
+
+  /* Move the complete boxes within the existing gutters, except on phones. */
+  @media (min-width: 768px) and (min-height: 501px), (min-width: 960px) {
+    translate: min(1.5vw, 16px) 0;
+  }
+  @media (min-width: 1366px) {
+    translate: 24px 0;
+  }
+  @media (min-width: 1536px) {
+    translate: 32px 0;
+  }
 }
 html body main #sw7-industry-hero ~ .sw7-market-copy .sw7-industry-content :is(h2,h3,p):not(.sw7-practice-card *) {
   max-width: none !important;
