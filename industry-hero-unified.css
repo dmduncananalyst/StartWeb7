@@ -38,9 +38,9 @@ html body #sw7-industry-hero .sw7-proto-industries .proto-body{height:auto!impor
 
 /* Approved industry examples follow the editorial paragraph typography. */
 html body main .sw7-industry-content ol.sw7-examples {
-  list-style: decimal outside;
-  padding-inline-start: 2em;
-  margin: 0;
+  list-style: decimal inside;
+  padding-inline: 0;
+  margin: 0 0 49px;
 }
 html body main .sw7-industry-content ol.sw7-examples > li {
   display: list-item;
@@ -48,9 +48,9 @@ html body main .sw7-industry-content ol.sw7-examples > li {
   font-size: var(--sw7-editorial-paragraph-size);
   color: #31495e;
   overflow-wrap: break-word;
-  text-align: start;
+  text-align: center;
   margin: 0;
-  padding-inline-start: .25em;
+  padding-inline: 0;
 }
 html body main .sw7-industry-content ol.sw7-examples > li + li,
 html body main .sw7-industry-content ol.sw7-examples + p { margin-top: 14px !important; }
@@ -81,12 +81,12 @@ html body main #sw7-industry-hero ~ .sw7-market-copy .sw7-industry-content > :is
 html body main #sw7-industry-hero ~ .sw7-market-copy .sw7-industry-content .sw7-market-section p:last-child {
   margin-bottom: 0 !important;
 }
-html body main #sw7-industry-hero ~ .sw7-market-copy .sw7-industry-content hr {
-  width: 100%;
-  height: 0;
-  margin: 24px 0;
-  border: 0;
-  border-top: 1px solid #0784ff;
+html body main #sw7-industry-hero ~ .sw7-market-copy .sw7-industry-content .sw7-market-section hr {
+  display: none;
+}
+html body main .sw7-industry-content .sw7-practice-card > div {
+  align-items: center;
+  text-align: center;
 }
 @media (max-width: 1023px) {
   html body main #sw7-industry-hero ~ .sw7-market-copy:has(> .sw7-industry-content) {
@@ -101,16 +101,6 @@ html body main #sw7-industry-hero ~ .sw7-market-copy .sw7-industry-content hr {
   }
 }
 
-/* Numbered examples on industry pages only. */
-html body main .sw7-industry-content ol.sw7-blog-examples {
-  padding-inline: 0;
-  margin-bottom: 49px;
-  list-style-position: inside;
-}
-html body main .sw7-industry-content ol.sw7-blog-examples > li {
-  text-align: center;
-  padding-inline: 0;
-}
 .sw7-industry-content .sw7-service-examples > li::marker,
 .sw7-industry-content .sw7-service-examples > li > strong {
   font-weight: 700;
