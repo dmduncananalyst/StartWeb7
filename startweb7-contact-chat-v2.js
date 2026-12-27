@@ -69,53 +69,59 @@
     "transition": "Don’t stress, let’s work on getting you on a vacation next year."
   },
   "landing-page.html": {
-    "category": "Service",
+    "category": "Landing Page",
     "questions": [
-      "What’s on your mind about your business?",
-      "How are you getting customers right now?"
+        "What is your company name and industry?",
+        "What is the single product, service, offer, or campaign you want to prioritize?",
+        "Who do you want to reach with this page and in what locations, if applicable?",
+        "What do you want visitors to do after viewing the page?",
+        "How will people discover this page?",
+        "Which specific information or fields should the inquiry form collect, if needed?",
+        "Do you already have a domain, logo, photographs, and video content?",
+        "Do you need any special feature or third-party integration?",
+        "When would you like your landing page to be ready?",
+        "What is your name, email address, and telephone number?"
     ],
     "interest": "Website",
-    "choices": [
-      "Referrals",
-      "Paid ads",
-      "Social media",
-      "Repeat customers",
-      "Other"
-    ],
-    "transition": "Don’t stress, let’s work on getting you on a vacation next year."
-  },
+    "customQuote": true
+},
   "business-website.html": {
-    "category": "Service",
+    "category": "Business Website",
     "questions": [
-      "What’s on your mind about your business?",
-      "How are you getting customers right now?"
+        "What is your company name and industry?",
+        "Which products or services does your company offer?",
+        "Which services should have their own individual pages?",
+        "Which other pages do you need included in your eight-page website?",
+        "Are we creating a new website or replacing an existing one?",
+        "Which geographical areas does your company operate in?",
+        "What functionality do you need?",
+        "Do you have existing branding, written content, photographs, and videos, or do you need help preparing those materials?",
+        "Do you already have a domain and access to your current website, if applicable?",
+        "When would you like your website to be ready?",
+        "What is your name, email address, and telephone number?"
     ],
     "interest": "Website",
-    "choices": [
-      "Referrals",
-      "Paid ads",
-      "Social media",
-      "Repeat customers",
-      "Other"
-    ],
-    "transition": "Don’t stress, let’s work on getting you on a vacation next year."
-  },
+    "customQuote": true
+},
   "seo-optimized-website.html": {
-    "category": "Service",
+    "category": "SEO-Optimized Website",
     "questions": [
-      "What’s on your mind about your business?",
-      "How are you getting customers right now?"
+        "What is your company name, industry, and current website URL, if applicable?",
+        "Which products or services do you want to bring more leads or sales to?",
+        "Which cities, regions, or geographic markets do you want to target?",
+        "What kinds of customers, cases, projects, or purchases are most valuable to your company?",
+        "Which companies do you regard as your main competitors?",
+        "What questions do potential customers regularly ask about your priority services?",
+        "Do you have current service pages, location pages, or articles that should be retained or reviewed?",
+        "Do you know whether your website uses Google Search Console or analytics?",
+        "Which functions or integrations should the site include?",
+        "Do you have existing branding, written content, photography, or videos?",
+        "When would you like the website to be ready?",
+        "What is your name, email address, and telephone number?"
     ],
-    "interest": "Website;SEO + AEO Management",
-    "choices": [
-      "Referrals",
-      "Paid ads",
-      "Social media",
-      "Repeat customers",
-      "Other"
-    ],
-    "transition": "Don’t stress, let’s work on getting you on a vacation next year."
-  },
+    "interest": "Website",
+    "customQuote": true
+},
   "essentials.html": {
     "category": "Service",
     "questions": [
@@ -915,6 +921,10 @@
   if(pageKey==='website-redesign.html'){
     contactQuestions=contactQuestions.filter(function(item){return item.key!=='website';});
   }
+  if(config.customQuote){
+    contactQuestions=[];
+    display.button='Get a Custom Quote';
+  }
   function showContact(){
     if(contactIndex>=contactQuestions.length){
       composer.hidden=true;
@@ -951,6 +961,21 @@
       }catch(error){bot('Enter a website address like example.com, or write N/A if you do not have one.');return;}
     }
     if(redesignURL)answers.website=website;
+    if(config.customQuote && step==='questions'){
+      if(questionIndex===0) answers.business=value.split(/[,;\n]/)[0].trim();
+      if(questionIndex===config.questions.length-1){
+        var email=value.match(/[^\s,;<>@]+@[^\s,;<>@]+\.[a-z]{2,}/i);
+        var phone=value.replace(email ? email[0] : '', '').match(/\+?\d?[\s(.-]*\d{3}[\s).-]*\d{3}[\s.-]*\d{4,}/);
+        var name=value.replace(email ? email[0] : '', '').replace(phone ? phone[0] : '', '').replace(/^[\s,;:-]+|[\s,;:-]+$/g,'');
+        if(!email || !phone || !name){
+          bot('Please include your name, email address, and telephone number.');
+          return;
+        }
+        answers.name=name;
+        answers.contact=email[0];
+        answers.phone=phone[0].trim();
+      }
+    }
     message(value,'user');
     if(step==='questions'){
       answers.responses.push({question:config.questions[questionIndex],answer:value});

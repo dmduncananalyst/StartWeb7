@@ -56,21 +56,21 @@ html body main .sw7-industry-content ol.sw7-examples > li + li,
 html body main .sw7-industry-content ol.sw7-examples + p { margin-top: 14px !important; }
 
 /* Stacked industry copy. Keep the opening and any directory cards unboxed. */
-html body main #sw7-industry-hero ~ .sw7-market-copy:has(> .sw7-industry-content) {
+html body :is(main #sw7-industry-hero ~ .sw7-market-copy, .social-guide, .design-details):has(> .sw7-industry-content) {
   padding-inline: 5% !important;
   --industry-inset: 32px;
 }
-html body main #sw7-industry-hero ~ .sw7-market-copy .sw7-industry-content {
+html body :is(main #sw7-industry-hero ~ .sw7-market-copy, .social-guide, .design-details) .sw7-industry-content {
   width: 100% !important;
   max-width: 1440px !important;
   margin-inline: auto !important;
   grid-template-columns: minmax(0, 1fr) !important;
   gap: 24px !important;
 }
-html body main #sw7-industry-hero ~ .sw7-market-copy .sw7-industry-content > .sw7-market-section {
+html body :is(main #sw7-industry-hero ~ .sw7-market-copy, .social-guide, .design-details) .sw7-industry-content > :is(.sw7-market-section, .audience-table) {
   grid-column: 1 / -1 !important;
   width: 100%;
-  padding: calc(var(--industry-inset) + 1px - var(--market-border-width, 1px)) !important;
+  &:not(.audience-table) { padding: calc(var(--industry-inset) + 1px - var(--market-border-width, 1px)) !important; }
 
   /* Move the complete boxes within the existing gutters, except on phones. */
   @media (min-width: 768px) and (min-height: 501px), (min-width: 960px) {
@@ -83,16 +83,16 @@ html body main #sw7-industry-hero ~ .sw7-market-copy .sw7-industry-content > .sw
     translate: 32px 0;
   }
 }
-html body main #sw7-industry-hero ~ .sw7-market-copy .sw7-industry-content :is(h2,h3,p):not(.sw7-practice-card *) {
+html body :is(main #sw7-industry-hero ~ .sw7-market-copy, .social-guide, .design-details) .sw7-industry-content :is(h2,h3,p):not(.sw7-practice-card *) {
   max-width: none !important;
   margin: 0 auto 16px !important;
   text-align: center !important;
 }
-html body main #sw7-industry-hero ~ .sw7-market-copy .sw7-industry-content > :is(h2,p),
-html body main #sw7-industry-hero ~ .sw7-market-copy .sw7-industry-content .sw7-market-section p:last-child {
+html body :is(main #sw7-industry-hero ~ .sw7-market-copy, .social-guide, .design-details) .sw7-industry-content > :is(h2,p),
+html body :is(main #sw7-industry-hero ~ .sw7-market-copy, .social-guide, .design-details) .sw7-industry-content .sw7-market-section p:last-child {
   margin-bottom: 0 !important;
 }
-html body main #sw7-industry-hero ~ .sw7-market-copy .sw7-industry-content .sw7-market-section hr {
+html body :is(main #sw7-industry-hero ~ .sw7-market-copy, .social-guide, .design-details) .sw7-industry-content .sw7-market-section hr {
   display: none;
 }
 html body main .sw7-industry-content .sw7-practice-card > div {
@@ -100,13 +100,13 @@ html body main .sw7-industry-content .sw7-practice-card > div {
   text-align: center;
 }
 @media (max-width: 1023px) {
-  html body main #sw7-industry-hero ~ .sw7-market-copy:has(> .sw7-industry-content) {
+  html body :is(main #sw7-industry-hero ~ .sw7-market-copy, .social-guide, .design-details):has(> .sw7-industry-content) {
     padding-inline: 4% !important;
     --industry-inset: 24px;
   }
 }
 @media (max-width: 650px) {
-  html body main #sw7-industry-hero ~ .sw7-market-copy:has(> .sw7-industry-content) {
+  html body :is(main #sw7-industry-hero ~ .sw7-market-copy, .social-guide, .design-details):has(> .sw7-industry-content) {
     padding-inline: 16px !important;
     --industry-inset: 16px;
   }

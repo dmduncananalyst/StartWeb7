@@ -1,0 +1,20 @@
+@import url("social-guide.css");
+html body#sw7-readable-layout .design-details { padding-bottom: 0 !important; }
+.design-details ul {
+  margin: 0 auto; padding-left: 1.3em; text-align: left;
+  color: #31495e; font: var(--sw7-coverage-description-font);
+  font-size: var(--sw7-editorial-paragraph-size);
+}
+.design-details li + li { margin-top: 12px; }
+#locations .location-list button { font-family: inherit; border: 0; cursor: pointer; }
+#locations .location-list button:focus-visible { outline: 3px solid #081622; outline-offset: 3px; }
+#locations .example-panel { grid-column: 1/-1; border: 8px solid #0784ff; padding: clamp(16px,2vw,28px); }
+.example-lists { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,290px),1fr)); gap: 30px; margin-bottom: 30px; }
+.example-lists h3 { margin: 0 0 16px; font: bold 20px/1.3 Arial,sans-serif; }
+.example-lists ol { margin: 0; padding-left: 1.5em; font: 17px/1.5 Arial,sans-serif; }
+.example-lists li + li { margin-top: 12px; }
+html body#sw7-readable-layout .design-quote { padding: 30px 5% !important; text-align: center; }
+.design-quote .sw7-market-inner > h2 { font-size: clamp(24px,3vw,36px); margin: 0 auto 20px; }
+.design-quote .sw7-market-lead { margin: auto; }
+
+#locations .example-panel { scroll-margin-top: calc(var(--sw7-responsive-header-height, 144px) + 24px); }

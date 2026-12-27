@@ -1,0 +1,64 @@
+html body#sw7-readable-layout .social-guide .sw7-industry-content > :is(h1,h2),
+html body#sw7-readable-layout .design-details .sw7-industry-content > h2 {
+  font: var(--sw7-coverage-heading-font) !important;
+  font-size: var(--sw7-editorial-heading-size) !important;
+  color: #081420 !important;
+  letter-spacing: -.025em !important;
+  text-align: center !important;
+  margin: 0 auto !important;
+}
+.social-guide .audience-table { min-width: 0; overflow-wrap: anywhere; }
+.audience-table table {
+  width: 100%; border-collapse: collapse; table-layout: fixed;
+  color: #182d42; font: 400 var(--sw7-editorial-paragraph-size)/1.4 Arial, sans-serif;
+}
+.audience-table :is(th,td) {
+  border: 1px solid #c4dcf4; padding: clamp(10px,1.3vw,20px);
+  vertical-align: top; text-align: left;
+}
+.audience-table thead th { background: #081622; color: white; border-color: #081622; }
+.audience-table th:first-child { width: 17.6%; }
+.audience-table th:nth-child(2) { width: 43.1%; }
+.audience-table tbody th { background: #399dff; color: #081622; }
+.audience-table td { background: white; }
+@media(max-width: 767px) {
+  .audience-table table,
+  .audience-table tbody,
+  .audience-table tbody :is(th,td) { display: block; }
+  .audience-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+  }
+  .audience-table tbody tr {
+    display: block;
+    background: white;
+    border: 1px solid #e4e4e4;
+    border-radius: 16px;
+    color: #161616;
+    font: 16px/1.6 "Segoe UI", Arial, sans-serif;
+  }
+  .audience-table tbody tr + tr { margin-top: 30px; }
+  .audience-table tbody th:first-child {
+    width: auto;
+    padding: 13px 16px;
+    border: 0;
+    border-radius: 15px 15px 0 0;
+    text-align: center;
+    font: 600 18px/26px "Segoe UI", Arial, sans-serif;
+  }
+  .audience-table tbody td {
+    margin: 0 16px;
+    padding: 16px 0;
+    border: 0;
+  }
+  .audience-table td + td { border-top: 1px solid #e4e4e4; }
+  .audience-table td::before {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    content: "Target Audience";
+  }
+  .audience-table td + td::before { content: "Content Opportunities"; }
+}
