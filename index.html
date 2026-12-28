@@ -521,6 +521,7 @@ body{margin:0;background:#f4f3ef;color:#111;font-family:Arial,Helvetica,sans-ser
   .home-start{margin-top:16px!important}
 }
 </style>
+<link rel="preload" as="image" media="(max-width:640px)" href="assets/social-media-marketing-home.webp"/>
 <style data-loading-source="true" id="sw7-lead-intro-styles">
 html.sw7-intro-active,html.sw7-intro-active body{overflow:hidden}
 .sw7-intro-seen .sw7-lead-intro{display:none!important}
@@ -1215,8 +1216,7 @@ body[data-sw7-page="home"] .work-grid > .work-project > picture.work-preview--pa
 <link rel="stylesheet" href="social-management.css">
 <style>
 @media(max-width:640px) and (prefers-reduced-motion:no-preference){
- html.sw7-intro-active #sw7LeadIntro,#sw7LeadIntro.is-exiting{display:grid!important;bottom:-1px}
- html.sw7-intro-active #sw7-home-fit{visibility:hidden}
+ #sw7LeadIntro:not([hidden]){display:grid!important;bottom:-1px;transition:none!important}
 }
 </style></head>
 <body data-sw7-page="home" id="sw7-readable-layout">
@@ -1290,54 +1290,26 @@ body[data-sw7-page="home"] .work-grid > .work-project > picture.work-preview--pa
     stopIntro();
     intro.remove();
   },{once:true});
-  // The phone intro starts before the parser reaches the hero and About section.
-  function finishWhenMobileReady(){
-    var previousLayout;
-    var posterReady=false;
-    var video, poster;
-    var deadline=performance.now()+4000;
-    function checkFrame(){
-      // Never leave the page locked if a media request fails or playback is blocked.
-      if(!onPhone || !matchMedia('(max-width:640px)').matches || performance.now()>=deadline){
-        finish();
-        return;
-      }
-      var hero=document.getElementById('sw7-home-video');
-      var heading=document.getElementById('homeAboutTitle');
-      if(hero && heading){
-        if(!video){
-          video=hero.querySelector('video');
-          if(video && video.readyState<2 && video.poster){
-            poster=new Image();
-            poster.onload=function(){posterReady=true;};
-            poster.src=video.poster;
-          }
-        }
-        var parts=[hero.querySelector('h1'),hero.querySelector('.home-start'),
-          hero.querySelector('.sw7-hero-audit'),video,heading.parentElement,heading];
-        var ready=video && (video.readyState>=2 || posterReady) &&
-          parts.every(function(part){
-            if(!part || !part.offsetWidth || !part.offsetHeight)return false;
-            var style=getComputedStyle(part);
-            return style.visibility==='visible' && style.opacity==='1';
-          });
-        if(ready){
-          var layout=parts.map(function(part){
-            var rect=part.getBoundingClientRect();
-            return [rect.top,rect.width,rect.height].join(',');
-          }).join(';');
-          if(layout===previousLayout){finish();return;}
-          previousLayout=layout;
-        }else previousLayout=null;
-      }
-      requestAnimationFrame(checkFrame);
+  // Mobile keeps the underlying page in its normal scroll and paint state.
+  // Only the fixed phone scene is removed at the end of the animation.
+  function finishPhone(){
+    if(!document.getElementById('homeAboutTitle') && document.readyState==='loading'){
+      document.addEventListener('DOMContentLoaded',finishPhone,{once:true});
+      return;
     }
-    requestAnimationFrame(checkFrame);
+    stopIntro();
+    intro.remove();
   }
   function revealIntro(){
     if(!intro.isConnected)return;
     updatePhoneClock();
-    document.documentElement.classList.add('sw7-intro-active');
+    if(onPhone){
+      // Block gestures on the intro without changing the viewport's overflow.
+      intro.style.touchAction='pinch-zoom';
+      intro.addEventListener('wheel',function(event){
+        if(!event.ctrlKey)event.preventDefault();
+      },{passive:false});
+    }else document.documentElement.classList.add('sw7-intro-active');
     intro.style.removeProperty('inset');
     fitPhoneIntro();
     var introHeader=document.querySelector('.sw7-universal-header');
@@ -1347,7 +1319,7 @@ body[data-sw7-page="home"] .work-grid > .work-project > picture.work-preview--pa
     }
     intro.querySelector('.sw7-payment-scene').style.visibility='visible';
     intro.hidden=false;
-    window.setTimeout(onPhone ? finishWhenMobileReady : finish,1800);
+    window.setTimeout(onPhone ? finishPhone : finish,1800);
   }
   function revealAfterLoad(){
     requestAnimationFrame(function(){requestAnimationFrame(revealIntro)});
