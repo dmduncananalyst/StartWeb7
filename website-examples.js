@@ -1243,74 +1243,233 @@
     "alt": "Veterinary team examining a golden retriever"
   }
 ];
-  const grid = document.getElementById('industry-examples');
-  let active;
-  function position() {
-    if (!active) return;
-    const columns = Number(getComputedStyle(grid).getPropertyValue('--columns')) || 1;
-    const last = Math.ceil((active.index + 1) / columns) * columns;
-    const card = cards[Math.min(last, cards.length) - 1];
-    if (card.nextElementSibling !== active.panel) card.after(active.panel);
-  }
-  function close(restoreFocus) {
-    if (!active) return;
-    const {button, panel} = active;
-    panel.hidden = true;
-    button.textContent = 'View Examples';
-    button.setAttribute('aria-expanded', 'false');
-    active = null;
-    if (restoreFocus) button.focus();
-  }
-  const cards = examples.map((item, index) => {
-    const card = document.createElement('article');
-    card.innerHTML = '<img loading="lazy" width="768" height="512"><h2></h2><button type="button" aria-expanded="false">View Examples</button>';
-    const [image, title, button] = card.children;
-    image.src = item.image;
+  const picker = document.querySelector('.industry-picker');
+  if (!picker) return;
+  const field = picker.querySelector('.industry-field');
+  const button = field.querySelector('button');
+  const menu = field.querySelector('[role="listbox"]');
+  const result = picker.querySelector('.industry-result');
+  const header = document.getElementById('sw7-responsive-header');
+  const names = [button.textContent, ...examples.map(item => item.name)];
+  let selected = 0;
+  let current = 0;
+  let search = '';
+  let timer;
+
+  function choose(index) {
+    menu.children[selected].setAttribute('aria-selected', 'false');
+    selected = index;
+    menu.children[index].setAttribute('aria-selected', 'true');
+    button.textContent = names[index];
+    closeMenu();
+    const item = examples[index - 1];
+    if (!item) {
+      result.replaceChildren();
+      return;
+    }
+    const image = new Image();
+    image.width = 768;
+    image.height = 512;
     image.alt = item.alt;
-    title.textContent = item.name;
-    const panel = document.createElement('section');
-    panel.id = 'examples-' + index;
-    panel.className = 'example-panel';
-    panel.hidden = true;
-    panel.tabIndex = -1;
-    panel.setAttribute('aria-label', item.name + ' examples');
-    button.setAttribute('aria-controls', panel.id);
-    button.setAttribute('aria-description', item.name);
-    const lists = document.createElement('div');
-    lists.className = 'example-lists';
-    for (const [heading, entries] of [[item.label, item.pages], ['Examples of Photography We Would Include', item.photos], ['Examples of Videos We Would Create', item.videos]]) {
-      const group = document.createElement('div');
-      const h = document.createElement('h3');
-      h.textContent = heading;
+    image.src = item.image;
+    const sections = [
+      [item.label, item.pages],
+      ['Examples of Photography We Would Include', item.photos],
+      ['Examples of Videos We Would Create', item.videos]
+    ];
+    const carousel = document.createElement('div');
+    carousel.className = 'industry-carousel';
+    carousel.setAttribute('role', 'group');
+    carousel.setAttribute('aria-roledescription', 'carousel');
+    carousel.setAttribute('aria-label', item.name + ' examples');
+
+    const controls = document.createElement('div');
+    controls.className = 'example-controls';
+    const count = document.createElement('span');
+    const slide = document.createElement('div');
+    slide.id = 'industry-slide';
+    slide.setAttribute('aria-atomic', 'true');
+    const panels = sections.map(([heading, entries]) => {
+      const panel = document.createElement('div');
+      const title = document.createElement('h3');
+      title.textContent = heading;
       const list = document.createElement('ol');
       for (const text of entries) {
         const li = document.createElement('li');
         li.textContent = text;
         list.append(li);
       }
-      group.append(h, list);
-      lists.append(group);
+      panel.append(title, list);
+      slide.append(panel);
+      return panel;
+    });
+    let position = 0;
+    function showSlide(step) {
+      position = (position + step + sections.length) % sections.length;
+      count.textContent = (position + 1) + ' / ' + sections.length;
+      panels.forEach((panel, i) => {
+        panel.setAttribute('aria-hidden', String(i !== position));
+      });
     }
-    const dismiss = document.createElement('button');
-    dismiss.type = 'button';
-    dismiss.textContent = 'Close Examples';
-    dismiss.onclick = () => close(true);
-    panel.append(lists, dismiss);
-    panel.addEventListener('keydown', event => { if (event.key === 'Escape') close(true); });
-    button.onclick = () => {
-      const wasOpen = active?.button === button;
-      close(false);
-      if (wasOpen) return;
-      active = {button, panel, index};
-      position();
-      button.textContent = 'Close Examples';
-      button.setAttribute('aria-expanded', 'true');
-      panel.hidden = false;
-      panel.focus({preventScroll:true});
-      panel.scrollIntoView({block:'start'});
-    };
-    grid.append(card, panel);
-    return card;
+
+    function arrow(label, step) {
+      const control = document.createElement('button');
+      control.type = 'button';
+      control.setAttribute('aria-label', label);
+      control.setAttribute('aria-controls', slide.id);
+      control.addEventListener('click', () => showSlide(step));
+      return control;
+    }
+
+    controls.append(arrow('Previous examples', -1), count, arrow('Next examples', 1));
+    controls.addEventListener('keydown', event => {
+      if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+      event.preventDefault();
+      showSlide(event.key === 'ArrowLeft' ? -1 : 1);
+    });
+    showSlide(0);
+    const media = document.createElement('div');
+    media.className = 'example-media';
+    media.append(image, controls);
+    carousel.append(media, slide);
+    result.replaceChildren(carousel);
+    fitExamples(true);
+  }
+
+  // Reserve the tallest panel so the controls stay put through all three slides.
+  function fitExamples(selectedNow) {
+    if (!result.firstElementChild || !menu.hidden) return;
+    const viewport = window.visualViewport;
+    const offset = viewport?.offsetTop || 0;
+    const top = Math.max(offset, header?.getBoundingClientRect().bottom || 0) + 6;
+    const bottom = offset + (viewport?.height || window.innerHeight) - 6;
+    const space = Math.floor(bottom - top);
+    const previous = result.getBoundingClientRect();
+    const inView = previous.top >= top - 2 && previous.top < bottom;
+    const wide = result.clientWidth >= 620 || (result.clientWidth >= 450 && space < 380);
+    result.classList.toggle('side-by-side', wide);
+    result.classList.remove('compact', 'tight');
+    result.style.setProperty('--photo-limit', '640px');
+    const slide = result.querySelector('#industry-slide');
+    const controls = result.querySelector('.example-controls');
+    function sizePhoto() {
+      const gap = parseFloat(getComputedStyle(result.firstElementChild).rowGap);
+      const mediaGap = parseFloat(getComputedStyle(controls.parentElement).rowGap);
+      const remaining = space - (wide ? 0 : slide.offsetHeight + gap);
+      const beside = getComputedStyle(controls).flexDirection === 'column';
+      const height = beside ? remaining : remaining - controls.offsetHeight - mediaGap;
+      result.style.setProperty('--photo-limit', Math.max(165, Math.floor(height * 1.5)) + 'px');
+      return height;
+    }
+    const height = sizePhoto();
+    if (height < 155 || result.offsetHeight > space) {
+      result.classList.add('compact');
+      if (sizePhoto() < 110 || result.offsetHeight > space) {
+        result.classList.add('tight');
+        sizePhoto();
+      }
+    }
+    // Retain the full picker when a small photo adjustment makes room for it.
+    const extra = Math.ceil(result.getBoundingClientRect().bottom - field.getBoundingClientRect().top - space);
+    const image = result.querySelector('img');
+    if (!wide && extra > 0 && extra <= 36 && image.offsetHeight - extra >= 190) {
+      result.style.setProperty('--photo-limit', Math.floor((image.offsetHeight - extra - 1) * 1.5) + 'px');
+    }
+    if (!selectedNow && !inView) return;
+    const rect = result.getBoundingClientRect();
+    const delta = rect.top < top || rect.height > space ? rect.top - top
+      : Math.max(0, rect.bottom - bottom);
+    if (delta) window.scrollBy({top: delta, behavior: 'instant'});
+  }
+
+  names.forEach((name, index) => {
+    const option = document.createElement('div');
+    option.id = 'industry-option-' + index;
+    option.setAttribute('role', 'option');
+    option.setAttribute('aria-selected', String(index === selected));
+    option.textContent = name;
+    option.addEventListener('click', () => choose(index));
+    menu.append(option);
   });
-  window.addEventListener('resize', position);
+
+  function highlight(index) {
+    menu.children[current].classList.remove('active');
+    current = Math.max(0, Math.min(index, names.length - 1));
+    const option = menu.children[current];
+    option.classList.add('active');
+    button.setAttribute('aria-activedescendant', option.id);
+    const bottom = option.offsetTop + option.offsetHeight;
+    if (option.offsetTop < menu.scrollTop) menu.scrollTop = option.offsetTop;
+    else if (bottom > menu.scrollTop + menu.clientHeight) menu.scrollTop = bottom - menu.clientHeight;
+  }
+
+  function closeMenu() {
+    menu.hidden = true;
+    button.setAttribute('aria-expanded', 'false');
+    button.removeAttribute('aria-activedescendant');
+    search = '';
+  }
+
+  function fitMenu() {
+    if (menu.hidden) return;
+    const viewport = window.visualViewport;
+    const top = viewport?.offsetTop || 0;
+    const bottom = top + (viewport?.height || window.innerHeight);
+    const start = Math.max(top, header?.getBoundingClientRect().bottom || 0);
+    const available = bottom - start;
+    menu.style.maxHeight = Math.min(280, available * 0.45) + 'px';
+
+    // Keep the expanded field between the fixed header and the viewport edge.
+    const rect = field.getBoundingClientRect();
+    const offset = rect.bottom > bottom - 10
+      ? rect.bottom - bottom + 10
+      : Math.min(0, rect.top - start - 10);
+    if (offset) window.scrollBy({top: offset, behavior: 'instant'});
+  }
+
+  function openMenu() {
+    menu.hidden = false;
+    button.setAttribute('aria-expanded', 'true');
+    fitMenu();
+    if (!menu.hidden) highlight(selected);
+  }
+
+  button.addEventListener('click', () => menu.hidden ? openMenu() : closeMenu());
+  button.addEventListener('keydown', event => {
+    const key = event.key;
+    if (key === 'Escape' || key === 'Tab') return closeMenu();
+    if (event.ctrlKey || event.metaKey || event.altKey) return;
+    if (key === 'Enter' || (key === ' ' && !search)) {
+      event.preventDefault();
+      if (menu.hidden) openMenu();
+      else choose(current);
+      return;
+    }
+    if (!['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(key) && key.length !== 1) return;
+    event.preventDefault();
+    if (menu.hidden) openMenu();
+    if (key === 'Home') highlight(0);
+    else if (key === 'End') highlight(names.length - 1);
+    else if (key === 'ArrowDown') highlight(current + 1);
+    else if (key === 'ArrowUp') highlight(current - 1);
+    else {
+      clearTimeout(timer);
+      search += key.toLowerCase();
+      const match = names.findIndex(name => name.toLowerCase().startsWith(search));
+      if (match >= 0) highlight(match);
+      timer = setTimeout(() => { search = ''; }, 700);
+    }
+  });
+  document.addEventListener('pointerdown', event => {
+    if (!field.contains(event.target)) closeMenu();
+  });
+  document.addEventListener('focusin', event => {
+    if (!field.contains(event.target)) closeMenu();
+  });
+  for (const target of [window, window.visualViewport]) {
+    target?.addEventListener('resize', () => {
+      fitMenu();
+      fitExamples(false);
+    });
+  }
 })();

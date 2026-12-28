@@ -87,18 +87,30 @@ html body#sw7-readable-layout #sw7-home-video .home-flow {
 }
 @media (width <= 700px) {
   html body#sw7-readable-layout #sw7-home-video.home-hero {
-    --phone-space:clamp(30px, 4.5dvh, 48px);
-    min-height:calc(100dvh - var(--sw7-responsive-header-height, 86px))!important;
+    /* Fit the four title lines and gaps above the video without waiting for
+       mobile browser chrome to settle. Reserve the first 30px of About. */
+    --phone-actions-gap:clamp(18px, 2.5svh, 26px);
+    --phone-video:calc((100vw - 32px) * 9 / 16);
+    --phone-room:calc(100svh - var(--sw7-responsive-header-height, 86px) - 92px - var(--phone-actions-gap) - var(--phone-video) - 30px);
+    --phone-space:clamp(14px, calc(var(--phone-room) * .085), 30px);
+    @media (width > 640px) {
+      --phone-space:clamp(30px, 4.5dvh, 48px);
+      --phone-actions-gap:clamp(18px, 2.5dvh, 26px);
+      min-height:calc(100dvh - var(--sw7-responsive-header-height, 86px))!important;
+    }
     padding-block:var(--phone-space)!important;
     align-content:center!important;
     gap:var(--phone-space)!important;
     & .home-flow {
       font-size:min(12.6vw, 68px)!important;
+      @media (width <= 640px) and (orientation:portrait) {
+        font-size:clamp(26px, calc((var(--phone-room) - 4 * var(--phone-space)) / 4.52), min(12.6vw, 68px))!important;
+      }
       line-height:1.13!important;
     }
     & .sw7-hero-actions {
       margin-top:var(--phone-space)!important;
-      gap:clamp(18px, 2.5dvh, 26px)!important;
+      gap:var(--phone-actions-gap)!important;
     }
   }
   html body#sw7-readable-layout #sw7-home-fit.home-hero { padding-top:24px!important; padding-bottom:24px!important; }
