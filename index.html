@@ -1290,6 +1290,50 @@ body[data-sw7-page="home"] .work-grid > .work-project > picture.work-preview--pa
     stopIntro();
     intro.remove();
   },{once:true});
+  // The phone intro starts before the parser reaches the hero and About section.
+  function finishWhenMobileReady(){
+    var previousLayout;
+    var posterReady=false;
+    var video, poster;
+    var deadline=performance.now()+4000;
+    function checkFrame(){
+      // Never leave the page locked if a media request fails or playback is blocked.
+      if(!onPhone || !matchMedia('(max-width:640px)').matches || performance.now()>=deadline){
+        finish();
+        return;
+      }
+      var hero=document.getElementById('sw7-home-video');
+      var heading=document.getElementById('homeAboutTitle');
+      if(hero && heading){
+        if(!video){
+          video=hero.querySelector('video');
+          if(video && video.readyState<2 && video.poster){
+            poster=new Image();
+            poster.onload=function(){posterReady=true;};
+            poster.src=video.poster;
+          }
+        }
+        var parts=[hero.querySelector('h1'),hero.querySelector('.home-start'),
+          hero.querySelector('.sw7-hero-audit'),video,heading.parentElement,heading];
+        var ready=video && (video.readyState>=2 || posterReady) &&
+          parts.every(function(part){
+            if(!part || !part.offsetWidth || !part.offsetHeight)return false;
+            var style=getComputedStyle(part);
+            return style.visibility==='visible' && style.opacity==='1';
+          });
+        if(ready){
+          var layout=parts.map(function(part){
+            var rect=part.getBoundingClientRect();
+            return [rect.top,rect.width,rect.height].join(',');
+          }).join(';');
+          if(layout===previousLayout){finish();return;}
+          previousLayout=layout;
+        }else previousLayout=null;
+      }
+      requestAnimationFrame(checkFrame);
+    }
+    requestAnimationFrame(checkFrame);
+  }
   function revealIntro(){
     if(!intro.isConnected)return;
     updatePhoneClock();
@@ -1303,7 +1347,7 @@ body[data-sw7-page="home"] .work-grid > .work-project > picture.work-preview--pa
     }
     intro.querySelector('.sw7-payment-scene').style.visibility='visible';
     intro.hidden=false;
-    window.setTimeout(finish,1800);
+    window.setTimeout(onPhone ? finishWhenMobileReady : finish,1800);
   }
   function revealAfterLoad(){
     requestAnimationFrame(function(){requestAnimationFrame(revealIntro)});
