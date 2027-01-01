@@ -16,3 +16,5 @@ exclude:
   - "_blog-source"
   - "tools"
   - "verification"
+
+  - "worker.js"

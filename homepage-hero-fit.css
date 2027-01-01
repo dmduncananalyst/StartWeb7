@@ -94,9 +94,9 @@ html body#sw7-readable-layout #sw7-home-video .home-flow {
     --phone-room:calc(100svh - var(--sw7-responsive-header-height, 86px) - 92px - var(--phone-actions-gap) - var(--phone-video) - 30px);
     --phone-space:clamp(14px, calc(var(--phone-room) * .085), 30px);
     @media (width > 640px) {
-      --phone-space:clamp(30px, 4.5dvh, 48px);
-      --phone-actions-gap:clamp(18px, 2.5dvh, 26px);
-      min-height:calc(100dvh - var(--sw7-responsive-header-height, 86px))!important;
+      --phone-space:clamp(30px, 4.5svh, 48px);
+      --phone-actions-gap:clamp(18px, 2.5svh, 26px);
+      min-height:calc(100svh - var(--sw7-responsive-header-height, 86px))!important;
     }
     padding-block:var(--phone-space)!important;
     align-content:center!important;
@@ -180,8 +180,8 @@ html body#sw7-readable-layout[data-sw7-page="home"] .sw7-home-services {
 /* Preserve full laptop screens while stacking narrower browser panes. */
 @media (700px < width < 1536px) {
   html:not([data-wide-laptop]) body#sw7-readable-layout #sw7-home-video.home-hero {
-    --hero-space:clamp(30px, 4dvh, 64px);
-    --hero-height:calc(100dvh - var(--sw7-responsive-header-height, 133px));
+    --hero-space:clamp(30px, 4svh, 64px);
+    --hero-height:calc(100svh - var(--sw7-responsive-header-height, 133px));
     /* Reserve space for the title, actions and gaps before fitting the video. */
     --tablet-width:min(100%, max(540px, 56vw, (var(--hero-height) - 4 * var(--hero-space) - 60px) / .72));
     grid-template-columns:minmax(0, 1fr)!important;

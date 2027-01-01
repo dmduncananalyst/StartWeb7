@@ -1,16 +1,3 @@
-/* Finish assembling the local navigation before the new document is painted. */
-if (location.protocol === 'file:' || ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname)) {
-  const gate = document.createElement('link');
-  gate.id = 'sw7-local-navigation-render-gate';
-  gate.rel = 'expect';
-  gate.href = '#sw7-local-navigation-painted';
-  gate.setAttribute('blocking', 'render');
-  document.head.append(gate);
-  document.addEventListener('DOMContentLoaded', () => {
-    if (!gate.hasAttribute('data-navigation-ready')) gate.remove();
-  }, { once: true });
-}
-
 /* Scale complete live demos when the available screen is smaller than their design. */
 (function(){
  'use strict';
@@ -24,12 +11,8 @@ if (location.protocol === 'file:' || ['localhost', '127.0.0.1', '[::1]'].include
    el.style.zoom='1';
    var box=el.getBoundingClientRect(),parent=el.parentElement.getBoundingClientRect();
    if(!box.width||!box.height)return;
-   var header=document.querySelector('.sw7-universal-header');
-   var headerHeight=header?header.getBoundingClientRect().height:86;
-   var remaining=window.innerHeight-Math.max(headerHeight+20,box.top)-24;
-   var availableHeight=Math.max(180,remaining>180?remaining:window.innerHeight-headerHeight-48);
    var availableWidth=Math.min(parent.width,window.innerWidth-32);
-   var ratio=Math.min(1,availableWidth/box.width,availableHeight/box.height);
+   var ratio=Math.min(1,availableWidth/box.width);
    if(ratio<1)el.style.zoom=String(Math.max(0.1,ratio));
   });
  }

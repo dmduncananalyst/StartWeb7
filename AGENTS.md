@@ -138,3 +138,59 @@ Use descriptive, underlined link titles, preserve the original destinations,
 and verify the centered heading, blue divider, and centered links without
 bullets. Leave at least 15 CSS px between links and at least 30 CSS px of
 clear space above and below the section.
+
+## Professional activity and storefront photography
+
+Check that the tools, equipment, posture, technique, and work surface match
+actual professional practice. Show commercial equipment for commercial
+cleaning. Inspect the whole frame, including furnishings, lighting, and
+background objects. Legal books should vary naturally in size and placement.
+For commercial scenes, use legible, correctly spelled business signs in
+realistic positions. Verify names and surroundings for identifiable locations.
+Use plausible fictional names for generic scenes. Reject blank storefronts.
+Show people engaged in a natural activity that belongs in the setting.
+Avoid posed onlookers in empty streets or parking lots. For residential
+property, yard, and construction photos, use lawns or turf where suitable,
+ordinary shrubs, shade trees, and fruit trees. Exclude cacti, agave, yucca,
+and other spiky or prickly landscaping.
+For operating businesses, show maintained exteriors, appropriately occupied
+parking, and normal customer activity. Reserve vacant or deteriorated settings
+for topics that specifically call for them.
+
+## Informational articles
+Check for repeated prose before implementation. Similar topics are acceptable.
+Request rewrite approval immediately if substantial duplication requires a rewrite.
+Preserve the approved title. Keep sales pitches and contact actions out of article
+bodies and endings. Preserve navigation, footers, Resources and event actions.
+Keep external links out of ordinary narrative in new copy. In numbered lists of
+named offerings use each name followed by a hyphen and a verified clickable URL.
+Preserve existing approved links. Keep new work in English until instructed otherwise.
+
+On phones, align numbered offerings at one shared left edge, retaining the existing vertical gaps. Format each entry as number, name, hyphen and clickable website address. Shorten long visible URLs to their domains while preserving the complete href, readable font size and desktop layout. Avoid horizontal scrolling.
+
+Bold only the offering name on every screen. Keep the number, separator and URL regular weight. Never center individual entries independently.
+
+## Blog paragraph spacing
+Preserve the supplied article's paragraph boundaries in individual HTML paragraphs.
+Distinguish PDF line wraps and page breaks from true paragraph breaks. Keep
+sentences within a paragraph together. Use the existing article paragraph spacing
+and verify the rendered gaps on phones and larger screens. Do not use empty
+paragraphs or repeated line breaks for spacing.
+
+
+## Permanent loading and navigation protection — 2027-01-01
+
+The owner approved this site's current implementation. Before any assignment, including routine publishing, preserve the following source and all equivalent inline sections. Do not replace, rewrite, restructure, refactor, optimize or override any of this behavior. If protected behavior must change, explain the specific change and obtain explicit owner permission for that functionality before editing it.
+
+### StartWeb7 source
+
+`shared-first-paint.css`, `universal-nav-fix.js`, `contact-layout.css`, `responsive-preview-corrections.css`, `requested-corrections.css`, `readable-heroes.css`, `hero-screen-fit.css`, `hero-screen-fit.js`, `homepage-hero-fit.css`, `site-hero-audit.css`, `site-hero-audit.js`, `startweb7-redesign.js`, `mobile-hero-buttons.js`, `mobile-title-fit.js`, `industry-hero-unified.css`, `industry-hero-unified.js`, `industry-hero-viewport.js`, `assets/translations/display.js`.
+
+Use the existing data-sw7-static-header markup, embedded data-loading-source rules, contact controls, Back bar, sw7-responsive-header and sw7-clean-nav. Preserve the first-paint stylesheet order, compact drawer through 640px, horizontal row from 641px, wider 1400px grid and 1641px header. Preserve place, setOpen, refitOpenMenu, viewport bounds below the header, touch scrolling and focus handling. Keep the homepage intro, home-video-frame, industry frames and file-preview base resolution. Blog output from tools/build-blog-categories.cjs uses this same shell.
+
+### Rules for every page and language
+
+- Use this site's matching approved page template and its exact shared imports, ordering, header and initialization. This applies to articles, archives, categories, services, industries, locations, resources, landing pages, translations and new sections. Preserve relative paths and file preview behavior. Do not introduce per-page loading systems, parallel navigation, competing styles or late markup replacement.
+- Preserve initial paint, transitions, font loading, logo and header geometry, dropdown position and sizing, hamburger and submenu behavior, hover, focus, opening and closing, media preloads, dimensions, poster and playback, hero layout, responsive breakpoints, viewport and scroll handling and content positioning. Prevent flashes, blank screens, delayed rendering, resizing, jumps and extra animations.
+- Ordinary copy, metadata, dates, destinations, approved photographs and page additions remain editable. Add links within the existing structure without changing geometry or behavior. Preserve intrinsic dimensions and responsive media attributes. Never lock whole pages. Sitemap and SEO work must leave protected code intact.
+- Before staging, compare protected files and inline head, header, styles, scripts and media attributes with the private local baseline at refs/local/rendering-20270101 and the inventory in .git/rendering-20270101. Review both existing and newly generated pages. On another clone use the release commit introducing this section as the reference. Use git show to recover only approved sections, preserving unrelated edits. Never publish the local records, push the private ref, silently update the baseline or bypass hooks. Keep AGENTS.md tracked and outside the published site.

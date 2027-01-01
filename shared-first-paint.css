@@ -1,6 +1,6 @@
 /* Identical shared navigation rules loaded before initial rendering. */
 /* Preserve page width when the homepage intro temporarily locks scrolling. */
-html{scrollbar-gutter:stable}
+html{scrollbar-gutter:stable;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 
       body{padding-top:78px!important}
       img[src$="menu-screen.png"]{clip-path:inset(0 0 0 10%)!important}
@@ -437,7 +437,9 @@ html[data-sw7-fit-page="index"] .sw7-lead-intro{top:var(--sw7-responsive-header-
     max-width: calc(100vw - 16px) !important;
     max-height: var(--sw7-menu-height, calc(100dvh - var(--sw7-responsive-header-height) - 8px)) !important;
     padding: var(--sw7-menu-padding, 12px) !important;
-    overflow: visible !important;
+    overflow: auto !important;
+    overscroll-behavior-y: contain;
+    touch-action: pan-y;
     box-sizing: border-box !important;
   }
 
@@ -528,3 +530,17 @@ html[data-sw7-fit-page="index"] .sw7-lead-intro{top:var(--sw7-responsive-header-
 /* Use the existing light blue reading surface behind transparent sections. */
 html body#sw7-readable-layout:not(.sw7-new-page,.catering-page),html body.sw7-feature-page{background-color:#f3f6fa}
 html body .city-section:nth-of-type(even),html body .sw7-new-content{background-color:#f3f6fa}
+
+/* Intrinsic media sizing from Ducken. Component layouts take precedence. */
+@layer intrinsicMedia {
+  :where(main,header,footer) :where(img[width][height],video[width][height]) {
+    display:block;
+    max-width:100%;
+    height:auto;
+  }
+  :where(main) :where(figure,picture,.video-frame,.home-video-stage,.home-video-frame,.home-hero-still) > :where(img,video) {
+    display:block;
+    width:100%;
+    height:auto;
+  }
+}

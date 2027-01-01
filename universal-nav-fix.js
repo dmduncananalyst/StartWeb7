@@ -1,7 +1,7 @@
 function sw7NavigationMarkup() {
   return "<a href=\"/\">Home</a><a href=\"about.html\">About</a><div class=\"sw7-clean-item sw7-visual-dropdown\"><a class=\"sw7-clean-trigger\" href=\"#\" role=\"button\" aria-expanded=\"false\">Services</a><button class=\"sw7-visual-menu-toggle\" type=\"button\" aria-label=\"Open Services menu\" aria-expanded=\"false\">•••</button><div class=\"sw7-clean-menu sw7-visual-menu sw7-services-visual-menu\"><div class=\"sw7-visual-grid\"><a class=\"sw7-visual-tile\" href=\"services.html\"><span class=\"sw7-visual-art\" style=\"--sw7-menu-art:url('menu-overview-brochure-optimized.webp')\"></span><span class=\"sw7-visual-label\">VIEW ALL SERVICES</span></a><a class=\"sw7-visual-tile\" href=\"landing-page.html\"><span class=\"sw7-visual-art\" style=\"--sw7-menu-art:url('menu-phone-optimized.webp')\"></span><span class=\"sw7-visual-label\">LANDING PAGE</span></a><a class=\"sw7-visual-tile\" href=\"business-website.html\"><span class=\"sw7-visual-art\" style=\"--sw7-menu-art:url('menu-screen.png')\"></span><span class=\"sw7-visual-label\">BUSINESS WEBSITE</span></a><a class=\"sw7-visual-tile\" href=\"seo-optimized-website.html\"><span class=\"sw7-visual-art\" style=\"--sw7-menu-art:url('menu-search-results-optimized.webp')\"></span><span class=\"sw7-visual-label\">SEO OPTIMIZED WEBSITE</span></a><a class=\"sw7-visual-tile\" href=\"website-redesign.html\"><span class=\"sw7-visual-art\" style=\"--sw7-menu-art:url('menu-website-redesign-paintbrush-refresh.webp')\"></span><span class=\"sw7-visual-label\">WEBSITE REDESIGN</span></a><a class=\"sw7-visual-tile\" href=\"local-seo-services.html\"><span class=\"sw7-visual-art\" style=\"--sw7-menu-art:url('assets/resources/question-graphics/45.webp')\"></span><span class=\"sw7-visual-label\">LOCAL SEO SERVICES</span></a><a class=\"sw7-visual-tile\" href=\"essentials.html\"><span class=\"sw7-visual-art\" style=\"--sw7-menu-art:url('menu-bottle.png')\"></span><span class=\"sw7-visual-label\">SEO + AEO ESSENTIALS</span></a><a class=\"sw7-visual-tile\" href=\"competitive.html\"><span class=\"sw7-visual-art\" style=\"--sw7-menu-art:url('menu-trophy.png')\"></span><span class=\"sw7-visual-label\">SEO + AEO COMPETITIVE</span></a><a class=\"sw7-visual-tile\" href=\"dominance.html\"><span class=\"sw7-visual-art\" style=\"--sw7-menu-art:url('menu-rocket-optimized.webp')\"></span><span class=\"sw7-visual-label\">SEO + AEO DOMINANCE</span></a></div></div></div><div class=\"sw7-clean-item sw7-visual-dropdown\"><a class=\"sw7-clean-trigger\" href=\"#\" role=\"button\" aria-expanded=\"false\">Industry</a><button class=\"sw7-visual-menu-toggle\" type=\"button\" aria-label=\"Open Industries menu\" aria-expanded=\"false\">•••</button><div class=\"sw7-clean-menu sw7-visual-menu sw7-industries-visual-menu\"><div class=\"sw7-visual-grid\"><a class=\"sw7-visual-tile\" href=\"industries.html\"><span class=\"sw7-visual-art\" style=\"--sw7-menu-art:url('menu-overview-people-optimized.webp')\"></span><span class=\"sw7-visual-label\">VIEW ALL INDUSTRIES</span></a><a class=\"sw7-visual-tile\" href=\"lawyers.html\"><span class=\"sw7-visual-art\" style=\"--sw7-menu-art:url('assets/industries/lawyers-icon.webp')\"></span><span class=\"sw7-visual-label\">LAWYERS</span></a><a class=\"sw7-visual-tile\" href=\"/industries/restaurants/\"><span class=\"sw7-visual-art\" style=\"--sw7-menu-art:url('menu-serving-tray.png')\"></span><span class=\"sw7-visual-label\">RESTAURANTS</span></a><a class=\"sw7-visual-tile\" href=\"real-estate-agents.html\"><span class=\"sw7-visual-art\" style=\"--sw7-menu-art:url('menu-house-optimized.webp')\"></span><span class=\"sw7-visual-label\">REAL ESTATE</span></a><a class=\"sw7-visual-tile\" href=\"collision-repair.html\"><span class=\"sw7-visual-art\" style=\"--sw7-menu-art:url('menu-repair-tool.png')\"></span><span class=\"sw7-visual-label\">COLLISION REPAIR</span></a><a class=\"sw7-visual-tile\" href=\"pool-construction.html\"><span class=\"sw7-visual-art\" style=\"--sw7-menu-art:url('menu-pool-full-optimized.webp')\"></span><span class=\"sw7-visual-label\">POOL CONSTRUCTION</span></a><a class=\"sw7-visual-tile\" href=\"general-contractors.html\"><span class=\"sw7-visual-art\" style=\"--sw7-menu-art:url('menu-construction-hardhat.webp')\"></span><span class=\"sw7-visual-label\">GENERAL CONTRACTORS</span></a><a class=\"sw7-visual-tile\" href=\"electricians.html\"><span class=\"sw7-visual-art\" style=\"--sw7-menu-art:url('assets/resources/question-graphics/48.webp')\"></span><span class=\"sw7-visual-label\">ELECTRICIANS</span></a><a class=\"sw7-visual-tile\" href=\"roofing-companies.html\"><span class=\"sw7-visual-art\" style=\"--sw7-menu-art:url('assets/resources/question-graphics/roofing-specific-20261027.png')\"></span><span class=\"sw7-visual-label\">ROOFING COMPANIES</span></a><a class=\"sw7-visual-tile\" href=\"commercial-cleaning.html\"><span class=\"sw7-visual-art\" style=\"--sw7-menu-art:url('menu-cleaning-cart.png')\"></span><span class=\"sw7-visual-label\">COMMERCIAL CLEANING</span></a><a class=\"sw7-visual-tile\" href=\"security-services.html\"><span class=\"sw7-visual-art\" style=\"--sw7-menu-art:url('menu-walkie-talkie-optimized.webp')\"></span><span class=\"sw7-visual-label\">SECURITY SERVICES</span></a><a class=\"sw7-visual-tile\" href=\"home-health-care.html\"><span class=\"sw7-visual-art\" style=\"--sw7-menu-art:url('menu-home-health.svg')\"></span><span class=\"sw7-visual-label\">HOME HEALTH CARE</span></a><a class=\"sw7-visual-tile\" href=\"/industries/fitness/\"><span class=\"sw7-visual-art\" style=\"--sw7-menu-art:url('assets/industries/fitness/dumbbell.webp')\"></span><span class=\"sw7-visual-label\">Fitness</span></a><a class=\"sw7-visual-tile\" href=\"assisted-living.html\"><span class=\"sw7-visual-art\" style=\"--sw7-menu-art:url('menu-assisted-living-optimized.webp')\"></span><span class=\"sw7-visual-label\">ASSISTED LIVING</span></a><a class=\"sw7-visual-tile\" href=\"doctors.html\"><span class=\"sw7-visual-art\" style=\"--sw7-menu-art:url('assets/industries/doctors-icon.webp')\"></span><span class=\"sw7-visual-label\">MEDICAL PRACTICES</span></a><a class=\"sw7-visual-tile\" href=\"dentists.html\"><span class=\"sw7-visual-art\" style=\"--sw7-menu-art:url('assets/industries/dentists-icon.webp')\"></span><span class=\"sw7-visual-label\">DENTAL OFFICES</span></a><a class=\"sw7-visual-tile\" href=\"accounting-firms.html\"><span class=\"sw7-visual-art\" style=\"--sw7-menu-art:url('assets/industries/accounting-firms-menu-color-20261109.webp')\"></span><span class=\"sw7-visual-label\">ACCOUNTING FIRMS</span></a><a class=\"sw7-visual-tile\" href=\"dermatology-practices.html\"><span class=\"sw7-visual-art\" style=\"--sw7-menu-art:url('assets/industries/dermatology-practices-menu-color-20261109.webp')\"></span><span class=\"sw7-visual-label\">DERMATOLOGY PRACTICES</span></a><a class=\"sw7-visual-tile\" href=\"financial-advisors.html\"><span class=\"sw7-visual-art\" style=\"--sw7-menu-art:url('assets/industries/financial-advisors-menu-color-20261109.webp')\"></span><span class=\"sw7-visual-label\">FINANCIAL ADVISORS</span></a><a class=\"sw7-visual-tile\" href=\"insurance-agencies.html\"><span class=\"sw7-visual-art\" style=\"--sw7-menu-art:url('assets/industries/insurance-agencies-menu-color-20261109.webp')\"></span><span class=\"sw7-visual-label\">INSURANCE AGENCIES</span></a><a class=\"sw7-visual-tile\" href=\"plastic-surgery-practices.html\"><span class=\"sw7-visual-art\" style=\"--sw7-menu-art:url('assets/industries/plastic-surgery-practices-menu-color-20261109.webp')\"></span><span class=\"sw7-visual-label\">PLASTIC SURGERY PRACTICES</span></a><a class=\"sw7-visual-tile\" href=\"interior-design.html\"><span class=\"sw7-visual-art\" style=\"--sw7-menu-art:url('assets/industries/interior-design-icon-v2.png')\"></span><span class=\"sw7-visual-label\">INTERIOR DESIGN</span></a><a class=\"sw7-visual-tile\" href=\"ecommerce.html\"><span class=\"sw7-visual-art\" style=\"--sw7-menu-art:url('assets/industries/ecommerce/cart.webp')\"></span><span class=\"sw7-visual-label\">E-Commerce</span></a><a class=\"sw7-visual-tile\" href=\"veterinary.html\"><span class=\"sw7-visual-art\" style=\"--sw7-menu-art:url('assets/industries/veterinary-dog-icon.webp')\"></span><span class=\"sw7-visual-label\">VETERINARY</span></a></div></div></div><a href=\"pricing.html\">Pricing</a><div class=\"sw7-clean-item sw7-visual-dropdown\"><a class=\"sw7-clean-trigger\" href=\"#\" role=\"button\" aria-expanded=\"false\">Social Media</a><button class=\"sw7-visual-menu-toggle\" type=\"button\" aria-label=\"Open Social Media menu\" aria-expanded=\"false\">•••</button><div class=\"sw7-clean-menu sw7-visual-menu sw7-social-visual-menu\"><div class=\"sw7-visual-grid\"><a class=\"sw7-visual-tile\" href=\"social-media-management.html\"><span class=\"sw7-visual-art\" style=\"--sw7-menu-art:url('assets/resources/question-graphics/15.webp')\"></span><span class=\"sw7-visual-label\">SOCIAL MEDIA MANAGEMENT</span></a><a class=\"sw7-visual-tile\" href=\"audience-research-and-targeting.html\"><span class=\"sw7-visual-art\" style=\"--sw7-menu-art:url('assets/resources/question-graphics/24.webp')\"></span><span class=\"sw7-visual-label\">AUDIENCE RESEARCH AND TARGETING</span></a><a class=\"sw7-visual-tile\" href=\"content-strategy.html\"><span class=\"sw7-visual-art\" style=\"--sw7-menu-art:url('assets/resources/question-graphics/04.webp')\"></span><span class=\"sw7-visual-label\">CONTENT STRATEGY</span></a><a class=\"sw7-visual-tile\" href=\"how-social-media-brings-you-leads.html\"><span class=\"sw7-visual-art\" style=\"--sw7-menu-art:url('assets/resources/question-graphics/27.webp')\"></span><span class=\"sw7-visual-label\">HOW SOCIAL MEDIA BRINGS YOU LEADS</span></a><a class=\"sw7-visual-tile\" href=\"performance-measurement-and-analysis.html\"><span class=\"sw7-visual-art\" style=\"--sw7-menu-art:url('assets/resources/question-graphics/25.webp')\"></span><span class=\"sw7-visual-label\">PERFORMANCE MEASUREMENT AND ANALYSIS</span></a></div></div></div><div class=\"sw7-clean-item sw7-visual-dropdown sw7-resources-dropdown\"><a class=\"sw7-clean-trigger\" href=\"#\" role=\"button\" aria-expanded=\"false\">Business Growth</a><div class=\"sw7-clean-menu sw7-visual-menu sw7-resources-visual-menu\"><div class=\"sw7-visual-grid\"><a class=\"sw7-visual-tile\" href=\"resources-seo.html\"><span class=\"sw7-visual-art\"><img class=\"sw7-menu-category-icon\" src=\"assets/resources/seo.webp\" alt=\"\" aria-hidden=\"true\" width=\"120\" height=\"110\" loading=\"lazy\" decoding=\"async\"/></span><span class=\"sw7-visual-label\">SEO</span></a><a class=\"sw7-visual-tile\" href=\"resources-ai-search.html\"><span class=\"sw7-visual-art\"><img class=\"sw7-menu-category-icon\" src=\"assets/resources/ai-search.webp\" alt=\"\" aria-hidden=\"true\" width=\"120\" height=\"110\" loading=\"lazy\" decoding=\"async\"/></span><span class=\"sw7-visual-label\">AI SEARCH</span></a><a class=\"sw7-visual-tile\" href=\"resources-digital-marketing.html\"><span class=\"sw7-visual-art\"><img class=\"sw7-menu-category-icon\" src=\"assets/resources/digital-marketing.webp\" alt=\"\" aria-hidden=\"true\" width=\"120\" height=\"110\" loading=\"lazy\" decoding=\"async\"/></span><span class=\"sw7-visual-label\">DIGITAL MARKETING</span></a><a class=\"sw7-visual-tile\" href=\"resources-paid-ads.html\"><span class=\"sw7-visual-art\"><img class=\"sw7-menu-category-icon\" src=\"assets/resources/paid-ads.webp\" alt=\"\" aria-hidden=\"true\" width=\"120\" height=\"110\" loading=\"lazy\" decoding=\"async\"/></span><span class=\"sw7-visual-label\">PAID ADS</span></a><a class=\"sw7-visual-tile\" href=\"resources-websites.html\"><span class=\"sw7-visual-art\"><img class=\"sw7-menu-category-icon\" src=\"assets/resources/websites.webp\" alt=\"\" aria-hidden=\"true\" width=\"120\" height=\"110\" loading=\"lazy\" decoding=\"async\"/></span><span class=\"sw7-visual-label\">WEBSITES</span></a></div></div></div><a href=\"instant-audit.html\">Instant Audit</a><a href=\"blog.html\">Blog</a><div class=\"sw7-clean-item sw7-visual-dropdown\"><a class=\"sw7-clean-trigger\" href=\"#\" role=\"button\" aria-expanded=\"false\">Contact</a><button class=\"sw7-visual-menu-toggle\" type=\"button\" aria-label=\"Open Contact menu\" aria-expanded=\"false\">•••</button><div class=\"sw7-clean-menu sw7-visual-menu sw7-contact-visual-menu\"><div class=\"sw7-visual-grid\"><a class=\"sw7-visual-tile\" href=\"contact.html\"><span class=\"sw7-visual-art\" style=\"--sw7-menu-art:url('menu-overview-telephone-optimized.webp')\"></span><span class=\"sw7-visual-label\">REACH OUT</span></a><a class=\"sw7-visual-tile\" href=\"nationwide.html\"><span class=\"sw7-visual-art\" style=\"--sw7-menu-art:url('menu-usa-flag.png')\"></span><span class=\"sw7-visual-label\">NATIONWIDE</span></a><a class=\"sw7-visual-tile\" href=\"working-with-us.html\"><span class=\"sw7-visual-art\" style=\"--sw7-menu-art:url('menu-handshake.webp')\"></span><span class=\"sw7-visual-label\">WORKING WITH US</span></a><a class=\"sw7-visual-tile\" href=\"support.html\"><span class=\"sw7-visual-art\" style=\"--sw7-menu-art:url('menu-24-hour-clock-optimized.webp')\"></span><span class=\"sw7-visual-label\">24/7 SUPPORT</span></a><a class=\"sw7-visual-tile\" href=\"careers.html\"><span class=\"sw7-visual-art\" style=\"--sw7-menu-art:url('menu-join-the-team-v2-optimized.webp')\"></span><span class=\"sw7-visual-label\">CONTRACTOR JOBS</span></a><a class=\"sw7-visual-tile\" href=\"reviews.html\"><span class=\"sw7-visual-art\" style=\"--sw7-menu-art:url('assets/resources/question-graphics/14.webp')\"></span><span class=\"sw7-visual-label\">REVIEWS</span></a></div></div></div>";
 }
-function sw7AppendPreparedStyle(node){if(node.tagName==='STYLE'&&Array.from(document.querySelectorAll('style[data-loading-source]')).some(s=>s.textContent===node.textContent))return;if(node.tagName==='LINK'&&node.rel==='stylesheet'&&Array.from(document.querySelectorAll('link[rel=stylesheet]')).some(s=>new URL(s.href).pathname===new URL(node.href).pathname))return;document.head.appendChild(node);}
+function sw7AppendPreparedStyle(node){if(node.tagName==='STYLE'&&node.id&&document.getElementById(node.id))return;if(node.tagName==='STYLE'&&Array.from(document.querySelectorAll('style[data-loading-source]')).some(s=>s.textContent===node.textContent))return;if(node.tagName==='LINK'&&node.rel==='stylesheet'&&Array.from(document.querySelectorAll('link[rel=stylesheet]')).some(s=>new URL(s.href).pathname===new URL(node.href).pathname))return;document.head.appendChild(node);}
 function sw7HomeHref(pageUrl) {
   const current = new URL(pageUrl || document.baseURI);
   return current.protocol === 'file:' ? new URL('index.html', current).href : '/';
@@ -83,24 +83,27 @@ if (location.protocol === 'file:') {
       brandCopy.append(brandName, brandSlogan);
       brand.appendChild(brandCopy);
     }
-    const nav = document.createElement('nav');
+    const renderedNav = header.querySelector(':scope > nav.sw7-clean-nav');
+    const renderedToggle = header.querySelector(':scope > .sw7-compact-toggle');
+    const renderedPhone = header.querySelector('.sw7-header-phone');
+    const nav = renderedNav || document.createElement('nav');
     nav.className = 'sw7-clean-nav';
     nav.id = 'sw7-main-navigation';
     nav.setAttribute('aria-label', 'Main navigation');
-    nav.innerHTML = sw7NavigationMarkup();
+    if (!renderedNav || !nav.children.length) nav.innerHTML = sw7NavigationMarkup();
     const mobileScrollTrack = document.createElement('div');
     mobileScrollTrack.className = 'sw7-mobile-scroll-track';
     mobileScrollTrack.setAttribute('aria-hidden', 'true');
     const mobileScrollThumb = document.createElement('div');
     mobileScrollThumb.className = 'sw7-mobile-scroll-thumb';
     mobileScrollTrack.appendChild(mobileScrollThumb);
-    const compactMenuButton = document.createElement('button');
+    const compactMenuButton = renderedToggle || document.createElement('button');
     compactMenuButton.className = 'sw7-compact-toggle';
     compactMenuButton.type = 'button';
     compactMenuButton.setAttribute('aria-label', 'Open menu');
     compactMenuButton.setAttribute('aria-controls', nav.id);
     compactMenuButton.setAttribute('aria-expanded', 'false');
-    compactMenuButton.innerHTML = '<span></span><span></span><span></span>';
+    if (!renderedToggle) compactMenuButton.innerHTML = '<span></span><span></span><span></span>';
     const compactMenuOverlay = document.createElement('button');
     compactMenuOverlay.className = 'sw7-compact-overlay';
     compactMenuOverlay.type = 'button';
@@ -108,18 +111,14 @@ if (location.protocol === 'file:') {
     /* The separate scroll rail looked like a broken gray bar in the compact menu.
        The menu itself has its own normal scrollbar, so never place this extra rail
        in the header. */
-    const phone = document.createElement('a');
+    const phone = renderedPhone || document.createElement('a');
     phone.className = 'sw7-header-phone';
     phone.href = 'tel:+17473811883';
-    phone.textContent = '747-381-1883';
-    if (staticBrand) {
-      for (const child of Array.from(header.children)) {
-        if (child !== brand) child.remove();
-      }
-    } else {
-      header.appendChild(brand);
-    }
-    header.append(phone, nav, compactMenuButton);
+    if (!renderedPhone) phone.textContent = '747-381-1883';
+    if (!staticBrand) header.appendChild(brand);
+    if (!renderedNav) header.insertBefore(nav, renderedToggle);
+    if (!renderedPhone) header.insertBefore(phone, nav);
+    if (!renderedToggle) header.appendChild(compactMenuButton);
     /* Older pages use three different top navigation shells. Remove every
        legacy shell after the logo has been copied, so the shared header is
        the only navigation that can ever remain on screen. */
@@ -137,8 +136,7 @@ if (location.protocol === 'file:') {
       else document.body.insertBefore(header, document.body.firstChild);
     }
     header.insertAdjacentElement('afterend', compactMenuOverlay);
-    /* Keep the shared header behind the paint gate until its layout and
-       menu artwork styles have been installed below. */
+
     const sessionStore = {
       getItem: function (key) {
         try { return window.sessionStorage.getItem(key); } catch (error) { return null; }
@@ -152,9 +150,9 @@ if (location.protocol === 'file:') {
     };
     const pageName = window.location.pathname.split('/').pop().toLowerCase() || 'index.html';
     if (/\.html$/i.test(pageName) && pageName !== 'index.html') {
-      const pageBack = document.createElement('div');
+      const pageBack = document.querySelector('.sw7-page-back-bar') || document.createElement('div');
       pageBack.className = 'sw7-page-back-bar';
-      const pageBackLink = document.createElement('a');
+      const pageBackLink = pageBack.querySelector('.sw7-page-back-link') || document.createElement('a');
       pageBackLink.className = 'sw7-page-back-link';
       pageBackLink.href = sw7HomeHref();
       pageBackLink.textContent = '← BACK';
@@ -169,8 +167,8 @@ if (location.protocol === 'file:') {
           window.location.href = sw7HomeHref();
         }
       });
-      pageBack.appendChild(pageBackLink);
-      compactMenuOverlay.insertAdjacentElement('afterend', pageBack);
+      if (!pageBackLink.isConnected) pageBack.appendChild(pageBackLink);
+      if (!pageBack.isConnected) compactMenuOverlay.insertAdjacentElement('afterend', pageBack);
     }
     const fallbackStyle = document.createElement('style');
     fallbackStyle.textContent = `
@@ -400,94 +398,14 @@ if (location.protocol === 'file:') {
       setCompactMenu(!header.classList.contains('compact-open'));
     });
     compactMenuOverlay.addEventListener('click', function () { setCompactMenu(false); });
-    nav.querySelectorAll('a:not(.sw7-clean-trigger)').forEach(function (link) {
-      link.addEventListener('click', function () {
-        if (window.matchMedia('(max-width:640px)').matches) {
-          saveCompactMenuState(link);
-        }
-      });
-    });
-    header.querySelectorAll('.sw7-clean-trigger').forEach(function (trigger) {
-      trigger.addEventListener('click', function (event) {
-        if (event.target.closest('.sw7-down-arrow')) {
-          event.preventDefault();
-          event.stopPropagation();
-          const item = trigger.closest('.sw7-clean-item');
-          const willOpen = !item.classList.contains('open');
-          header.querySelectorAll('.sw7-clean-item.open').forEach(function (otherItem) {
-            if (otherItem !== item) otherItem.classList.remove('open');
-          });
-          item.classList.toggle('open', willOpen);
-          if (window.matchMedia('(max-width:640px)').matches) revealMobileDropdown(item);
-        } else if (window.matchMedia('(max-width:640px)').matches) {
-            saveCompactMenuState(trigger);
-        }
-      });
-    });
-    header.querySelectorAll('.sw7-clean-sub>button,.sw7-management-toggle').forEach(function (button) {
-      button.addEventListener('click', function (event) {
-        event.stopPropagation();
-        const subsection = button.closest('.sw7-clean-sub');
-        subsection.parentElement.querySelectorAll('.sw7-clean-sub.open').forEach(function (otherSubsection) {
-          if (otherSubsection !== subsection) otherSubsection.classList.remove('open');
-        });
-        subsection.classList.toggle('open');
-        button.setAttribute('aria-expanded', subsection.classList.contains('open') ? 'true' : 'false');
-      });
-      button.addEventListener('keydown', function (event) {
-        if (event.key === 'Enter' || event.key === ' ') {
-          event.preventDefault();
-          button.click();
-        }
-      });
-    });
-    const servicesItem = header.querySelector('.sw7-clean-item');
-    if (servicesItem) {
-      let servicesHoverTimer;
-      servicesItem.addEventListener('mouseenter', function () {
-        window.clearTimeout(servicesHoverTimer);
-        if (window.matchMedia('(min-width:641px) and (hover:hover) and (pointer:fine)').matches) {
-          servicesHoverTimer = window.setTimeout(function () {
-            servicesItem.classList.add('open');
-          }, 240);
-        }
-      });
-      servicesItem.querySelectorAll('.sw7-clean-sub').forEach(function (subsection) {
-        subsection.addEventListener('mouseenter', function () {
-          if (window.matchMedia('(min-width:641px) and (hover:hover) and (pointer:fine)').matches) {
-            window.clearTimeout(servicesHoverTimer);
-            servicesItem.classList.add('open');
-            subsection.classList.add('open');
-          }
-        });
-        subsection.addEventListener('focusin', function () {
-          subsection.classList.add('open');
-        });
-      });
-      servicesItem.addEventListener('mouseleave', function () {
-        window.clearTimeout(servicesHoverTimer);
-        servicesHoverTimer = window.setTimeout(function () {
-          servicesItem.classList.remove('open');
-          servicesItem.querySelectorAll('.sw7-clean-sub.open').forEach(function (subsection) {
-            subsection.classList.remove('open');
-          });
-        }, 20);
+    // The visual dropdown controller below owns clicks, hover and keyboard focus.
+    function closeOpenMenus() {
+      if (restoringCompactMenu || header.classList.contains('compact-open')) return;
+      nav.querySelectorAll('.open').forEach(function (item) {
+        item.classList.remove('open');
+        item.querySelector(':scope > .sw7-clean-trigger')?.setAttribute('aria-expanded', 'false');
       });
     }
-    const contactItem = header.querySelector('.sw7-contact-item');
-    if (contactItem) {
-      let contactHoverTimer;
-      contactItem.addEventListener('mouseenter', function () {
-        window.clearTimeout(contactHoverTimer);
-        if (window.matchMedia('(min-width:641px) and (hover:hover) and (pointer:fine)').matches) contactItem.classList.add('open');
-      });
-      contactItem.addEventListener('mouseleave', function () {
-        contactHoverTimer = window.setTimeout(function () {
-          contactItem.classList.remove('open');
-        }, 350);
-      });
-    }
-    function closeOpenMenus() { if (!restoringCompactMenu && !header.classList.contains('compact-open')) header.querySelectorAll('.open').forEach(function (item) { item.classList.remove('open'); }); }
     document.addEventListener('click', closeOpenMenus);
     window.addEventListener('scroll', closeOpenMenus, { passive: true });
     document.addEventListener('keydown', function (event) { if (event.key === 'Escape') setCompactMenu(false); });
@@ -675,10 +593,7 @@ if (location.protocol === 'file:') {
   if (!nav) return;
   /* This old visual scrollbar was still being made by an earlier menu layer. */
   document.querySelectorAll('.sw7-mobile-scroll-track').forEach(function (track) { track.remove(); });
-  const tile = function (href, label, graphic) {
-    return '<a class="sw7-visual-tile" href="' + href + '"><span class="sw7-visual-art" style="--sw7-menu-art:url(\'' + graphic + '\')"></span><span class="sw7-visual-label">' + label + '</span></a>';
-  };
-  nav.innerHTML = sw7NavigationMarkup();
+  // Keep the parsed links and their focus intact. Empty menus are initialized above.
   const style = document.createElement('style');
   style.textContent = `
     .sw7-visual-dropdown>.sw7-clean-menu{padding:16px!important;min-width:620px!important;background:#07101c!important;border:1px solid #233e5c!important;box-shadow:0 22px 58px rgba(0,0,0,.35)!important}.sw7-visual-dropdown:hover>.sw7-clean-menu,.sw7-visual-dropdown:focus-within>.sw7-clean-menu,.sw7-visual-dropdown.open>.sw7-clean-menu{opacity:1!important;visibility:visible!important;transform:none!important}.sw7-visual-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:10px!important}.sw7-services-visual-menu .sw7-visual-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}.sw7-visual-tile{display:flex!important;min-height:154px!important;padding:13px!important;flex-direction:column!important;align-items:center!important;justify-content:space-between!important;background:#0d1d30!important;border:1px solid #294966!important;color:#fff!important;text-decoration:none!important;overflow:hidden!important;transition:border-color .24s ease,background .24s ease!important}.sw7-visual-tile:hover,.sw7-visual-tile:focus-visible{background:#102845!important;border-color:#0784ff!important;outline:none!important}.sw7-visual-art{display:block!important;width:100%!important;height:108px!important;background-position:center!important;background-size:contain!important;background-repeat:no-repeat!important;transition:transform 1.7s cubic-bezier(.2,.8,.2,1)!important}.sw7-visual-tile:hover .sw7-visual-art,.sw7-visual-tile:focus-visible .sw7-visual-art{transform:translateY(-5px) rotate(-2deg) scale(1.05)!important}.sw7-visual-label{display:block!important;width:100%!important;margin-top:5px!important;color:#fff!important;text-align:center!important;font:900 10px/1.15 Arial,sans-serif!important;letter-spacing:.08em!important}.sw7-contact-visual-menu{left:auto!important;right:0!important;min-width:500px!important}.sw7-contact-visual-menu .sw7-visual-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.sw7-contact-visual-menu .sw7-visual-tile{min-height:144px!important}@media(max-width:900px){.sw7-visual-dropdown>.sw7-clean-menu{position:static!important;min-width:0!important;width:100%!important;padding:12px!important;border:0!important;box-shadow:none!important;background:#091827!important}.sw7-visual-grid,.sw7-services-visual-menu .sw7-visual-grid,.sw7-contact-visual-menu .sw7-visual-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}.sw7-visual-tile{min-height:138px!important}.sw7-visual-art{height:94px!important}.sw7-visual-dropdown.open>.sw7-clean-menu{display:block!important}.sw7-visual-tile:active .sw7-visual-art{transform:translateY(-4px) rotate(-2deg) scale(1.05)!important}}
@@ -1159,7 +1074,8 @@ if (!document.querySelector('script[data-sw7-redesign]')) {
   const screenWidth = Math.min(document.documentElement.clientWidth, viewport?.width || innerWidth);
   const screenBottom = screenTop + Math.min(innerHeight, viewport?.height || innerHeight);
   const inset = 8;
-  const top = Math.max(trigger.bottom, screenTop + inset);
+  const header = nav.closest('.sw7-universal-header');
+  const top = Math.max(header.getBoundingClientRect().bottom, nav.getBoundingClientRect().bottom, trigger.bottom, screenTop + inset);
   const availableWidth = Math.max(0, screenWidth - 2 * inset);
   const availableHeight = Math.max(0, screenBottom - top - inset);
   const labels = [...nav.querySelectorAll('.sw7-visual-label')];
@@ -1208,24 +1124,34 @@ if (!document.querySelector('script[data-sw7-redesign]')) {
   const desktopRows = Math.ceil(industryCount / desktopColumns);
   const preserveDesktop = screenWidth >= 1500 && availableHeight >= 640 &&
    26 + desktopRows * 174 + (desktopRows - 1) * 10 <= availableHeight;
-  let height = availableHeight;
-  let menuTop = top;
+  // Keep the original tile sizes independent of the panel's scrollable height.
+  let sizingHeight = availableHeight;
   let size = preserveDesktop
    ? {columns: desktopColumns, tile: 148, art: 106, row: 174, gap: 10, padding: 12, tilePadding: 8, labelGap: 7}
-   : sizing(height);
+   : sizing(sizingHeight);
   if (!preserveDesktop && size.art < 28) {
-   height = screenBottom - screenTop - 2 * inset;
-   menuTop = screenTop + inset;
-   size = sizing(height);
+   sizingHeight = screenBottom - screenTop - 2 * inset;
+   size = sizing(sizingHeight);
+   if (size.art < 28) {
+    size.row += 28 - size.art;
+    size.art = 28;
+   }
   }
-  const columns = Math.min(size.columns, grid.children.length);
-  const width = 2 * size.padding + 2 + columns * size.tile + (columns - 1) * size.gap;
+  const count = grid.children.length;
+  const rows = Math.ceil(count / size.columns);
+  const frame = 2 * size.padding + 2;
+  const needsScroll = frame + rows * size.row + (rows - 1) * size.gap > availableHeight;
+  const scrollbarSpace = needsScroll ? 17 : 0;
+  const columns = Math.min(size.columns, count);
+  const gaps = (columns - 1) * size.gap;
+  size.tile = Math.min(size.tile, Math.floor((availableWidth - frame - gaps - scrollbarSpace) / columns));
+  const width = frame + columns * size.tile + gaps + scrollbarSpace;
   const preferred = (trigger.left + trigger.right - width) / 2;
   const left = Math.max(screenLeft + inset, Math.min(preferred, screenLeft + screenWidth - inset - width));
   menu.toggleAttribute('data-sw7-fitted-menu', !preserveDesktop);
-  menu.style.setProperty('--sw7-menu-top', menuTop + 'px');
+  menu.style.setProperty('--sw7-menu-top', top + 'px');
   menu.style.setProperty('--sw7-menu-left', left + 'px');
-  menu.style.setProperty('--sw7-menu-height', height + 'px');
+  menu.style.setProperty('--sw7-menu-height', availableHeight + 'px');
   menu.style.setProperty('--sw7-menu-width', width + 'px');
   menu.style.setProperty('--sw7-menu-columns', columns);
   // Keep Fitness directly below Home Health Care as the dropdown reflows.
@@ -1258,7 +1184,7 @@ if (!document.querySelector('script[data-sw7-redesign]')) {
   const trigger=item.querySelector('.sw7-clean-trigger');
   const menu=item.querySelector('.sw7-clean-menu');
   menu.id='sw7-category-menu-'+index; trigger.setAttribute('aria-controls',menu.id);
-  trigger.textContent=trigger.textContent.trim();
+  if (trigger.textContent !== trigger.textContent.trim()) trigger.textContent = trigger.textContent.trim();
   let timer;
   trigger.addEventListener('click',event=>{
    event.preventDefault();event.stopImmediatePropagation();clearTimeout(timer);
@@ -1520,7 +1446,6 @@ document.documentElement.classList.remove('sw7-nav-pending');
   });
 })();
 
-(()=>{const s=document.createElement("style");s.dataset.pricingNavigationFit="true";s.textContent="@media(min-width:641px){html body .sw7-universal-header#sw7-responsive-header nav.sw7-clean-nav.sw7-clean-nav{grid-template-columns:repeat(10,minmax(0,1fr))!important}}";document.head.append(s)})();
 
 /* Match the existing homepage footer on phones; desktop styles are untouched. */
 (function(){var s=document.createElement('style');s.id='sw7-home-mobile-footer';s.textContent="@media(max-width:700px){\nhtml body#sw7-readable-layout:not([data-sw7-page=\"home\"]) .global-contact-block{display:block!important;flex-direction:row!important;align-items:normal!important;justify-content:normal!important;text-align:left!important;font-family:Arial, Helvetica, sans-serif!important;font-size:16px!important;font-weight:400!important;line-height:normal!important;letter-spacing:normal!important;color:rgb(8, 20, 32)!important;background-color:rgb(255, 255, 255)!important;border:0px none rgb(8, 20, 32)!important;padding:32px 20px!important;margin:0px!important;min-height:0px!important}\nhtml body#sw7-readable-layout:not([data-sw7-page=\"home\"]) .global-contact-wrap{display:block!important;flex-direction:row!important;align-items:normal!important;justify-content:normal!important;text-align:left!important;font-family:Arial, Helvetica, sans-serif!important;font-size:16px!important;font-weight:400!important;line-height:normal!important;letter-spacing:normal!important;color:rgb(8, 20, 32)!important;background-color:rgba(0, 0, 0, 0)!important;border:0px none rgb(8, 20, 32)!important;padding:0px!important;margin:0px!important;min-height:0px!important}\nhtml body#sw7-readable-layout:not([data-sw7-page=\"home\"]) .contact-options{display:grid!important;flex-direction:row!important;align-items:start!important;justify-content:normal!important;text-align:left!important;font-family:Arial, Helvetica, sans-serif!important;font-size:16px!important;font-weight:400!important;line-height:normal!important;letter-spacing:normal!important;color:rgb(8, 20, 32)!important;background-color:rgba(0, 0, 0, 0)!important;border:0px none rgb(8, 20, 32)!important;padding:0px!important;margin:0px!important;gap:36px 20px!important;min-height:0px!important}\nhtml body#sw7-readable-layout:not([data-sw7-page=\"home\"]) .contact-options > .contact-option:nth-child(1){display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:normal!important;text-align:center!important;font-family:Arial, Helvetica, sans-serif!important;font-size:16px!important;font-weight:400!important;line-height:normal!important;letter-spacing:normal!important;color:rgb(8, 20, 32)!important;background-color:rgba(0, 0, 0, 0)!important;border:0px none rgb(8, 20, 32)!important;padding:8px 0px!important;margin:0px!important;gap:8px!important;min-height:auto!important}\nhtml body#sw7-readable-layout:not([data-sw7-page=\"home\"]) .contact-options > .contact-option:nth-child(2){display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:normal!important;text-align:center!important;font-family:Arial, Helvetica, sans-serif!important;font-size:16px!important;font-weight:400!important;line-height:normal!important;letter-spacing:normal!important;color:rgb(8, 20, 32)!important;background-color:rgba(0, 0, 0, 0)!important;border:0px none rgb(8, 20, 32)!important;padding:8px 0px!important;margin:0px!important;gap:8px!important;min-height:auto!important}\nhtml body#sw7-readable-layout:not([data-sw7-page=\"home\"]) .contact-options > .contact-option:nth-child(3){display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:normal!important;text-align:center!important;font-family:Arial, Helvetica, sans-serif!important;font-size:16px!important;font-weight:400!important;line-height:normal!important;letter-spacing:normal!important;color:rgb(8, 20, 32)!important;background-color:rgba(0, 0, 0, 0)!important;border:0px none rgb(8, 20, 32)!important;padding:8px 0px!important;margin:0px!important;gap:8px!important;min-height:auto!important}\nhtml body#sw7-readable-layout:not([data-sw7-page=\"home\"]) .contact-options > .contact-option:nth-child(4){display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:normal!important;text-align:center!important;font-family:Arial, Helvetica, sans-serif!important;font-size:16px!important;font-weight:400!important;line-height:normal!important;letter-spacing:normal!important;color:rgb(8, 20, 32)!important;background-color:rgba(0, 0, 0, 0)!important;border:0px none rgb(8, 20, 32)!important;padding:8px 0px!important;margin:0px!important;gap:20px!important;min-height:auto!important}\nhtml body#sw7-readable-layout:not([data-sw7-page=\"home\"]) .contact-label{display:block!important;flex-direction:row!important;align-items:normal!important;justify-content:normal!important;text-align:center!important;font-family:Arial, Helvetica, sans-serif!important;font-size:30px!important;font-weight:900!important;line-height:36px!important;letter-spacing:-1.35px!important;color:rgb(8, 20, 32)!important;background-color:rgba(0, 0, 0, 0)!important;border:0px none rgb(8, 20, 32)!important;padding:0px!important;margin:0px 0px 18px!important;min-height:auto!important}\nhtml body#sw7-readable-layout:not([data-sw7-page=\"home\"]) .contact-option strong{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:center!important;text-align:left!important;font-family:Arial, Helvetica, sans-serif!important;font-size:14px!important;font-weight:800!important;line-height:17.5px!important;letter-spacing:-0.28px!important;color:rgb(8, 20, 32)!important;background-color:rgba(0, 0, 0, 0)!important;border:0px none rgb(8, 20, 32)!important;padding:0px!important;margin:0px!important;min-height:48px!important}\nhtml body#sw7-readable-layout:not([data-sw7-page=\"home\"]) .email-address-btn{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:center!important;text-align:center!important;font-family:Arial, Helvetica, sans-serif!important;font-size:14px!important;font-weight:800!important;line-height:17.5px!important;letter-spacing:-0.28px!important;color:rgb(8, 20, 32)!important;background-color:rgba(0, 0, 0, 0)!important;border:0px none rgb(8, 20, 32)!important;padding:0px!important;margin:0px!important;min-height:48px!important}\nhtml body#sw7-readable-layout:not([data-sw7-page=\"home\"]) .social-links,html body#sw7-readable-layout:not([data-sw7-page=\"home\"]) .sw7-global-social-links{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:center!important;text-align:center!important;font-family:Arial, Helvetica, sans-serif!important;font-size:16px!important;font-weight:400!important;line-height:normal!important;letter-spacing:normal!important;color:rgb(8, 20, 32)!important;background-color:rgba(0, 0, 0, 0)!important;border:0px none rgb(8, 20, 32)!important;padding:0px!important;margin:0px!important;gap:8px!important;min-height:auto!important}\nhtml body#sw7-readable-layout:not([data-sw7-page=\"home\"]) .social-links a,html body#sw7-readable-layout:not([data-sw7-page=\"home\"]) .sw7-global-social-links a{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:center!important;text-align:center!important;font-family:Arial, sans-serif!important;font-size:11px!important;font-weight:800!important;line-height:11px!important;letter-spacing:normal!important;color:rgb(7, 16, 28)!important;background-color:rgb(255, 255, 255)!important;border:1px solid rgb(159, 179, 200)!important;padding:10px 11px!important;margin:0px!important;min-height:44px!important}\nhtml body#sw7-readable-layout:not([data-sw7-page=\"home\"]) .hours-option strong{display:block!important;flex-direction:row!important;align-items:center!important;justify-content:center!important;text-align:center!important;font-family:Arial, Helvetica, sans-serif!important;font-size:16px!important;font-weight:800!important;line-height:24px!important;letter-spacing:-0.32px!important;color:rgb(8, 20, 32)!important;background-color:rgba(0, 0, 0, 0)!important;border:0px none rgb(8, 20, 32)!important;padding:0px!important;margin:0px!important;min-height:48px!important}\nhtml body#sw7-readable-layout:not([data-sw7-page=\"home\"]) .rights-footer{display:flex!important;flex-direction:column!important;align-items:normal!important;justify-content:normal!important;text-align:center!important;font-family:Arial, Helvetica, sans-serif!important;font-size:11px!important;font-weight:400!important;line-height:16.5px!important;letter-spacing:0.66px!important;color:rgb(207, 222, 236)!important;background-color:rgb(7, 22, 36)!important;padding:24px 20px!important;margin:0px!important;gap:16px!important;min-height:0px!important}\nhtml body#sw7-readable-layout:not([data-sw7-page=\"home\"]) .sw7-footer-links{display:flex!important;flex-direction:row!important;align-items:normal!important;justify-content:center!important;text-align:center!important;font-family:Arial, Helvetica, sans-serif!important;font-size:11px!important;font-weight:400!important;line-height:16.5px!important;letter-spacing:0.66px!important;color:rgb(207, 222, 236)!important;background-color:rgba(0, 0, 0, 0)!important;border:0px none rgb(207, 222, 236)!important;padding:0px!important;margin:0px!important;gap:12px!important;min-height:auto!important}\nhtml body#sw7-readable-layout:not([data-sw7-page=\"home\"]) .sw7-footer-links a{display:block!important;flex-direction:row!important;align-items:normal!important;justify-content:normal!important;text-align:center!important;font-family:Arial, sans-serif!important;font-size:11px!important;font-weight:800!important;line-height:11px!important;letter-spacing:0.88px!important;color:rgb(255, 255, 255)!important;background-color:rgba(0, 0, 0, 0)!important;border:0px none rgb(255, 255, 255)!important;padding:0px!important;margin:0px!important;min-height:auto!important}\nhtml body#sw7-readable-layout:not([data-sw7-page=\"home\"]) .sw7-footer-legal{display:flex!important;flex-direction:row!important;align-items:baseline!important;justify-content:center!important;text-align:center!important;font-family:Arial, Helvetica, sans-serif!important;font-size:11px!important;font-weight:400!important;line-height:16.5px!important;letter-spacing:0.66px!important;color:rgb(207, 222, 236)!important;background-color:rgba(0, 0, 0, 0)!important;border:0px none rgb(207, 222, 236)!important;padding:0px!important;margin:0px!important;gap:16px!important;min-height:auto!important}\nhtml body#sw7-readable-layout:not([data-sw7-page=\"home\"]) .global-contact-block{height:auto!important;width:100%!important;box-sizing:border-box!important;max-width:none!important}\nhtml body#sw7-readable-layout:not([data-sw7-page=\"home\"]) .global-contact-wrap{width:100%!important;max-width:none!important}\nhtml body#sw7-readable-layout:not([data-sw7-page=\"home\"]) .contact-options{grid-template-columns:1fr!important;width:100%!important}\nhtml body#sw7-readable-layout:not([data-sw7-page=\"home\"]) .contact-option{height:auto!important;width:100%!important;box-sizing:border-box!important}\nhtml body#sw7-readable-layout:not([data-sw7-page=\"home\"]) .contact-option strong,html body#sw7-readable-layout:not([data-sw7-page=\"home\"]) .email-address-btn{height:auto!important;width:100%!important;box-sizing:border-box!important}\nhtml body#sw7-readable-layout:not([data-sw7-page=\"home\"]) .social-links,html body#sw7-readable-layout:not([data-sw7-page=\"home\"]) .sw7-global-social-links{flex-wrap:wrap!important}\nhtml body#sw7-readable-layout:not([data-sw7-page=\"home\"]) .rights-footer{height:auto!important;width:100%!important;box-sizing:border-box!important;border-top:1px solid #254259!important}\nhtml body#sw7-readable-layout:not([data-sw7-page=\"home\"]) .sw7-footer-links{flex-wrap:wrap!important}\nhtml body#sw7-readable-layout:not([data-sw7-page=\"home\"]) .sw7-footer-legal span{font-weight:400!important}\nhtml body#sw7-readable-layout:not([data-sw7-page=\"home\"]) .global-contact-block::before,html body#sw7-readable-layout:not([data-sw7-page=\"home\"]) .global-contact-block::after{content:none!important}\n}";document.head.appendChild(s);})();
@@ -1539,18 +1464,21 @@ document.documentElement.classList.remove('sw7-nav-pending');
   stylesheet.href = new URL('contact-layout.css', document.currentScript.src).href;
   sw7AppendPreparedStyle(stylesheet);
 
-  const desktop = document.createElement('div');
-  desktop.className = 'sw7-header-contacts';
-  phone.before(desktop);
-  desktop.append(emailMenu.cloneNode(true), phone);
-
-  const mobile = document.createElement('div');
-  mobile.className = 'sw7-mobile-contacts';
-  const mobilePhone = phone.cloneNode(true);
-  mobilePhone.removeAttribute('class');
-  mobile.append(mobilePhone, emailMenu.cloneNode(true));
-  nav.append(mobile);
-
+  // Only older documents without the shared contact markup need a fallback.
+  if (!header.querySelector('.sw7-header-contacts')) {
+    const desktop = document.createElement('div');
+    desktop.className = 'sw7-header-contacts';
+    phone.before(desktop);
+    desktop.append(emailMenu.cloneNode(true), phone);
+  }
+  if (!nav.querySelector('.sw7-mobile-contacts')) {
+    const mobile = document.createElement('div');
+    mobile.className = 'sw7-mobile-contacts';
+    const mobilePhone = phone.cloneNode(true);
+    mobilePhone.removeAttribute('class');
+    mobile.append(mobilePhone, emailMenu.cloneNode(true));
+    nav.append(mobile);
+  }
   const illustrations = {
     call: '<path d="M7 3H4a1 1 0 0 0-1 1c0 9.4 7.6 17 17 17a1 1 0 0 0 1-1v-3l-5-2-2 2a13 13 0 0 1-7-7l2-2-2-5Z"/>',
     email: '<rect x="3" y="5" width="18" height="14" rx="2"/><path class="icon-accent" d="m4 7 8 6 8-6"/>'
@@ -1602,26 +1530,6 @@ document.documentElement.classList.remove('sw7-nav-pending');
   hours.innerHTML = '<strong>Business Hours</strong><p>Monday-Friday: 6:30am-5pm PST</p><p>Saturday &amp; Sunday: Closed</p>';
   footer.classList.add('sw7-contact-layout');
 })();
-
-const sw7LocalNavigationGate = document.getElementById('sw7-local-navigation-render-gate');
-if (sw7LocalNavigationGate) {
-  const logo = document.querySelector('.sw7-universal-brand img');
-  sw7LocalNavigationGate.setAttribute('data-navigation-ready', '');
-  const logoFallback = setTimeout(() => sw7LocalNavigationGate.remove(), 900);
-  const releaseNavigation = () => {
-    requestAnimationFrame(() => requestAnimationFrame(() => {
-      clearTimeout(logoFallback);
-      sw7LocalNavigationGate.remove();
-    }));
-  };
-  Promise.resolve(logo?.decode()).catch(() => {}).finally(() => {
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', releaseNavigation, { once: true });
-    } else {
-      releaseNavigation();
-    }
-  });
-}
 
 // Resolve relative to the shared script, including on nested and translated pages.
 ;(() => {

@@ -63,3 +63,9 @@ body .search-stage{display:block!important}
 body .search-stage .browser,body .journey-demo>div{width:100%!important;max-width:none!important;min-height:310px!important;transform:none!important}
 body .build .search-stage,body .build .journey-demo{margin-top:26px!important}
 }
+
+@media(max-width:599px){
+ #sw7-responsive-header .company-logo{aspect-ratio:70/50;animation:none!important;transition:none!important}
+ #sw7-responsive-header :is(a,button){-webkit-tap-highlight-color:transparent}
+ #sw7-responsive-header :is(a,button):focus-visible{outline:2px solid currentColor;outline-offset:2px}
+}
